@@ -100,6 +100,9 @@ export default defineConfig({
     // extension work, so it moved next to Community under About.
     '/guides/developer-guide': '/about/contributing',
     '/how-tos/quickstart': '/guides/installation/quickstart',
+    // The Explore section was dissolved into About; its index page is gone but
+    // the URL was published, so send it to the section that absorbed it.
+    '/explore': '/about',
     // Roadmap pages were renamed from fiscal-year (FYxxxx-xx) to calendar-year slugs.
     '/explore/roadmap/fy2026-27': '/explore/roadmap/2026-27',
     '/explore/roadmap/fy2026-27/feature-appendix': '/explore/roadmap/2026-27/feature-appendix',

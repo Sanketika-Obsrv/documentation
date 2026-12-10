@@ -9,7 +9,7 @@ This document provides a comprehensive guide to the error codes used in Obsrv. E
 
 ---
 
-### ERR\_EXT\_1001 - NO\_EXTRACTION\_DATA\_FOUND
+## ERR\_EXT\_1001 - NO\_EXTRACTION\_DATA\_FOUND
 
 **Message:** Unable to extract the data from the extraction key.
 
@@ -51,7 +51,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_EXT\_1002 - EXTRACTED\_DATA\_NOT\_A\_LIST
+## ERR\_EXT\_1002 - EXTRACTED\_DATA\_NOT\_A\_LIST
 
 **Message:** The extracted data is not a list.
 
@@ -74,7 +74,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_EXT\_1003 - EVENT\_SIZE\_EXCEEDED
+## ERR\_EXT\_1003 - EVENT\_SIZE\_EXCEEDED
 
 **Message:** The event size exceeds the maximum configured limit.
 
@@ -88,7 +88,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_EXT\_1004 - MISSING\_DATASET\_ID
+## ERR\_EXT\_1004 - MISSING\_DATASET\_ID
 
 **Message:** The Dataset ID is not provided in the event.
 
@@ -110,7 +110,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_EXT\_1005 - MISSING\_DATASET\_CONFIGURATION
+## ERR\_EXT\_1005 - MISSING\_DATASET\_CONFIGURATION
 
 **Message:** Dataset configuration is missing.
 
@@ -128,7 +128,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_EXT\_1006 - EVENT\_MISSING
+## ERR\_EXT\_1006 - EVENT\_MISSING
 
 **Message:** The ERR\_EXT\_1006 error occurs when the system processes a non-batch event lacking the necessary "event" property.
 
@@ -149,7 +149,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_DEDUP\_1007 - NO\_DEDUP\_KEY\_FOUND
+## ERR\_DEDUP\_1007 - NO\_DEDUP\_KEY\_FOUND
 
 **Message:** The ERR\_DEDUP\_1007 error occurs when no dedup key is found, leading to potential data discrepancies.
 
@@ -167,7 +167,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_DEDUP\_1008 - DEDUP\_KEY\_NOT\_A\_STRING\_OR\_NUMBER
+## ERR\_DEDUP\_1008 - DEDUP\_KEY\_NOT\_A\_STRING\_OR\_NUMBER
 
 **Message:** The ERR\_DEDUP\_1008 error occurs when the event dedup property contains a value other than a string or number.
 
@@ -181,7 +181,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_EXT\_1009 - DUPLICATE\_BATCH\_EVENT\_FOUND
+## ERR\_EXT\_1009 - DUPLICATE\_BATCH\_EVENT\_FOUND
 
 **Message:** The ERR\_EXT\_1009 error indicates the discovery of a duplicate batch event.
 
@@ -195,7 +195,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_PP\_1010 - DUPLICATE\_EVENT\_FOUND
+## ERR\_PP\_1010 - DUPLICATE\_EVENT\_FOUND
 
 **Message:** The ERR\_PP\_1010 error indicates the identification of a duplicate event.
 
@@ -209,7 +209,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_PP\_1011 - JSON\_SCHEMA\_NOT\_FOUND
+## ERR\_PP\_1011 - JSON\_SCHEMA\_NOT\_FOUND
 
 **Message:** The ERR\_PP\_1011 error signals that the JSON schema is not found for the dataset.
 
@@ -223,7 +223,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_PP\_1012 - INVALID\_JSON\_SCHEMA
+## ERR\_PP\_1012 - INVALID\_JSON\_SCHEMA
 
 **Message:** The ERR\_PP\_1012 error indicates an invalid JSON schema.
 
@@ -237,7 +237,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_PP\_1013 - SCHEMA\_VALIDATION\_FAILED
+## ERR\_PP\_1013 - SCHEMA\_VALIDATION\_FAILED
 
 **Message:** The ERR\_PP\_1013 error indicates that the event has failed schema validation.
 
@@ -255,7 +255,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_DENORM\_1014 - DENORM\_KEY\_MISSING
+## ERR\_DENORM\_1014 - DENORM\_KEY\_MISSING
 
 **Message:** The ERR\_DENORM\_1014 error signifies the absence of a denorm key or missing data for the specified key.
 
@@ -273,7 +273,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_DENORM\_1015 - DENORM\_KEY\_NOT\_A\_STRING\_OR\_NUMBER
+## ERR\_DENORM\_1015 - DENORM\_KEY\_NOT\_A\_STRING\_OR\_NUMBER
 
 **Message:** The ERR\_DENORM\_1015 error occurs when the denorm key value is not a String or Number.
 
@@ -295,7 +295,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_DENORM\_1016 - DENORM\_DATA\_NOT\_FOUND
+## ERR\_DENORM\_1016 - DENORM\_DATA\_NOT\_FOUND
 
 **Message:** The ERR\_DENORM\_1016 error occurs when denorm data is not found for the given key.
 
@@ -313,7 +313,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_EXT\_1018 - ERR\_INVALID\_EVENT
+## ERR\_EXT\_1018 - ERR\_INVALID\_EVENT
 
 **Message:** The ERR\_EXT\_1018 error signals an invalid JSON event, indicating an error while deserializing the event.
 
@@ -327,7 +327,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_ROUTER\_1019 - INDEX\_KEY\_MISSING\_OR\_BLANK
+## ERR\_ROUTER\_1019 - INDEX\_KEY\_MISSING\_OR\_BLANK
 
 **Message:** The ERR\_ROUTER\_1019 error states an inability to index data as the timestamp key is missing, blank, or not a date-time value.
 
@@ -349,7 +349,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_TRANSFORM\_1020 - INVALID\_EXPR\_FUNCTION
+## ERR\_TRANSFORM\_1020 - INVALID\_EXPR\_FUNCTION
 
 **Message:** The error (ERR\_TRANSFORM\_1020) indicates that the transformation expression function provided is not valid.
 
@@ -363,7 +363,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_TRANSFORM\_1021 - ERR\_EVAL\_EXPR\_FUNCTION
+## ERR\_TRANSFORM\_1021 - ERR\_EVAL\_EXPR\_FUNCTION
 
 **Message:** The error (ERR\_TRANSFORM\_1021) signifies an inability to evaluate the transformation expression function.
 
@@ -377,7 +377,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_TRANSFORM\_1022 - ERR\_UNKNOWN\_TRANSFORM\_EXCEPTION
+## ERR\_TRANSFORM\_1022 - ERR\_UNKNOWN\_TRANSFORM\_EXCEPTION
 
 **Message:** The error (ERR\_TRANSFORM\_1022) indicates an inability to evaluate the transformation expression function during execution.
 
@@ -391,7 +391,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_TRANSFORM\_1023 - ERR\_TRANSFORMATION\_FAILED
+## ERR\_TRANSFORM\_1023 - ERR\_TRANSFORMATION\_FAILED
 
 **Message:** The error (ERR\_TRANSFORM\_1023) occurs when at least one mandatory transformation has failed.
 
@@ -405,7 +405,7 @@ For the non-batch event, the extraction key is `event`, and one event at a time 
 
 ---
 
-### ERR\_TRANSFORM\_1024 - TRANSFORMATION\_FIELD\_MISSING
+## ERR\_TRANSFORM\_1024 - TRANSFORMATION\_FIELD\_MISSING
 
 **Message:** The error (ERR\_TRANSFORM\_1024) highlights that a transformation field is either missing or blank.
 

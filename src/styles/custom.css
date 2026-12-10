@@ -349,6 +349,25 @@ a[aria-current='page']:focus {
   }
 }
 
+/* Consistent prose position.
+
+   Starlight gives the main pane the full row when a page has no "On this page"
+   panel, and centres the content inside it; pages that do have one align their
+   content beside the ToC instead. Both cap at --sl-content-width, so the column
+   is the same width either way — but it sits at a different x position, and the
+   text visibly jumps sideways as you move between the 36 pages without a ToC
+   and the 139 with one. Give both the same geometry; the ToC column simply
+   isn't drawn when there's nothing to put in it. */
+@media (min-width: 72rem) {
+  [data-has-sidebar]:not([data-has-toc]) .main-pane {
+    --sl-content-margin-inline: auto 0;
+
+    width: calc(
+      var(--sl-content-width) + (100% - var(--sl-content-width) - var(--sl-sidebar-width)) / 2
+    );
+  }
+}
+
 /* ============================================================
    Typography — headings
    ============================================================ */

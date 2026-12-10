@@ -11,16 +11,16 @@ This document describes the **required prerequisites**, **IAM policy definition*
 
 ***
 
-### Overview
+## Overview
 
 Obsrv components rely on AWS services such as IAM, EKS, EC2, VPC, and S3.
 To ensure secure and controlled access, a **restricted IAM policy** (`ObsrvIAMRestrictedPolicy`) is used to grant only the minimum required permissions.
 
 ***
 
-### Prerequisites
+## Prerequisites
 
-#### AWS Account Requirements
+### AWS Account Requirements
 
 You must have an AWS account with permissions to create and manage the following resources:
 
@@ -32,7 +32,7 @@ You must have an AWS account with permissions to create and manage the following
 
 ***
 
-#### Environment Setup
+### Environment Setup
 
 Before installing or operating Obsrv:
 
@@ -42,7 +42,7 @@ Before installing or operating Obsrv:
 
 ***
 
-### IAM Policy: ObsrvIAMRestrictedPolicy
+## IAM Policy: ObsrvIAMRestrictedPolicy
 
 The **ObsrvIAMRestrictedPolicy** defines the **minimum IAM permissions** required to:
 
@@ -51,7 +51,7 @@ The **ObsrvIAMRestrictedPolicy** defines the **minimum IAM permissions** require
 
 ***
 
-#### Notes
+### Notes
 
 * Replace `<AWS_ACCOUNT_ID>` with your actual AWS account ID
 * Scope ARNs according to your environment and naming conventions
@@ -59,7 +59,7 @@ The **ObsrvIAMRestrictedPolicy** defines the **minimum IAM permissions** require
 
 ***
 
-### Policy Definition
+## Policy Definition
 
 ```json
 {
@@ -187,7 +187,7 @@ The **ObsrvIAMRestrictedPolicy** defines the **minimum IAM permissions** require
 
 ***
 
-### Applying the ObsrvIAMRestrictedPolicy
+## Applying the ObsrvIAMRestrictedPolicy
 
 The **ObsrvIAMRestrictedPolicy** must be attached to an **IAM user or IAM role** used during Obsrv installation and operation.
 
@@ -195,7 +195,7 @@ You can apply this policy using either the **AWS Console** or the **AWS CLI**.
 
 ***
 
-#### Option 1: Attach Policy Using AWS Console
+### Option 1: Attach Policy Using AWS Console
 
 1. Go to **AWS Console → IAM → Policies**
 2. Click **Create policy**
@@ -208,7 +208,7 @@ You can apply this policy using either the **AWS Console** or the **AWS CLI**.
 
 ***
 
-#### Option 2: Attach Policy Using AWS CLI
+### Option 2: Attach Policy Using AWS CLI
 
 **Step 1: Save the Policy Definition**
 
@@ -246,7 +246,7 @@ aws iam attach-role-policy \
 
 ***
 
-#### Note: IAM Roles for Service Accounts (IRSA)
+### Note: IAM Roles for Service Accounts (IRSA)
 
 Obsrv components use **IAM Roles for Kubernetes ServiceAccounts (IRSA)** to access AWS services.
 
