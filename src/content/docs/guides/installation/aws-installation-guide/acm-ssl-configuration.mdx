@@ -391,3 +391,7 @@ All paths are additive — the old Let's Encrypt path stays untouched until deco
 :::caution
 `ssl_enabled` must remain `true` for ACM mode. This flag controls `https://` vs `http://` URLs across Keycloak, Superset, web-console, and Kong ingress routes. Setting `ssl_enabled: false` would break all OAuth flows.
 :::
+
+---
+
+**Next:** This changes only where TLS terminates. The rest of the AWS deployment is covered in the [AWS installation guide](/guides/installation/aws-installation-guide/), and you should re-run the [sanity checklist](/guides/installation/sanity-checklist/) afterwards.
