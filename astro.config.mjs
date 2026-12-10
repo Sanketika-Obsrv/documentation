@@ -74,7 +74,9 @@ export default defineConfig({
     '/how-tos/alerts-and-notifications': '/operations/alerts-and-notifications',
     '/how-tos/alerts-and-notifications/alerts-modification': '/operations/alerts-and-notifications/alerts-modification',
     '/how-tos/alerts-and-notifications/alerts-and-recommended-actions': '/operations/alerts-and-notifications/alerts-and-recommended-actions',
-    '/how-tos/alerts-and-notifications/alerts-and-recommended-actions/infra-alerts': '/operations/alerts-and-notifications/alerts-and-recommended-actions/infra-alerts',
+    // infra-alerts held 53 alerts; it was split at the ALERT_1022/1023 boundary.
+    '/how-tos/alerts-and-notifications/alerts-and-recommended-actions/infra-alerts': '/operations/alerts-and-notifications/alerts-and-recommended-actions/infra-resource-alerts',
+    '/operations/alerts-and-notifications/alerts-and-recommended-actions/infra-alerts': '/operations/alerts-and-notifications/alerts-and-recommended-actions/infra-resource-alerts',
     '/how-tos/alerts-and-notifications/alerts-and-recommended-actions/ingestion-alerts': '/operations/alerts-and-notifications/alerts-and-recommended-actions/ingestion-alerts',
     '/how-tos/alerts-and-notifications/alerts-and-recommended-actions/processing-alerts': '/operations/alerts-and-notifications/alerts-and-recommended-actions/processing-alerts',
     '/how-tos/alerts-and-notifications/alerts-and-recommended-actions/querying-alerts': '/operations/alerts-and-notifications/alerts-and-recommended-actions/querying-alerts',
