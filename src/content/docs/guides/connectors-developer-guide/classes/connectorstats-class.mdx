@@ -1,5 +1,6 @@
 ---
 title: "ConnectorStats Class"
+description: "ConnectorStats — the run statistics a connector instance reports back to Obsrv."
 ---
 
 ## ConnectorStats
@@ -84,3 +85,7 @@ stats.putStat("metric1", 100.asInstanceOf[AnyRef])
 println(stats.getStat[Int]("metric1"))
 stats.saveStats()
 ```
+
+---
+
+**Next:** See also [ConnectorState](/guides/connectors-developer-guide/classes/connectorstate-class/) for state carried between runs, and [MetricData](/guides/connectors-developer-guide/classes/metricdata-class/) for emitted metrics.

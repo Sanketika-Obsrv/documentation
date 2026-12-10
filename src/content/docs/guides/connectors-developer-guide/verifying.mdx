@@ -1,5 +1,6 @@
 ---
 title: "Verifying"
+description: "Create a sample dataset, register your connector, and confirm it runs end to end."
 sidebar:
   order: 7
 ---
@@ -71,7 +72,7 @@ The `connector_config` in the instances uses AES ECB encryption with a key size 
 Here is a sample file to be used in Java / Scala
 
 
-```editorconfig
+```ini
 postgres {
   host = localhost
   port = 5432
@@ -184,5 +185,6 @@ spark-submit --master=local\[\*\] --conf "spark.pyspark.driver.python=<path_to_p
 If using an virtual environment for python development, then `path_to_python_executable` must be from the same environment 
 :::
 
+---
 
-
+**Next:** Once the connector verifies, [package it](/guides/connectors-developer-guide/packaging/) for distribution, then [register it in Obsrv](/data/register-a-connector/) so datasets can use it.

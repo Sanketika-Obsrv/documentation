@@ -236,6 +236,31 @@ nav.sidebar {
   }
 }
 
+/* The sidebar scrolls often now that Zone A is pinned above the tree, so the
+   default scrollbar sits in view permanently. Thin it out and drop the track:
+   a chrome-coloured gutter competes with the depth rail right beside it. */
+.sidebar-pane {
+  scrollbar-width: thin;
+  scrollbar-color: var(--obsrv-sidebar-border) transparent;
+}
+
+.sidebar-pane::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-pane::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-pane::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--obsrv-sidebar-border);
+}
+
+.sidebar-pane:hover::-webkit-scrollbar-thumb {
+  background: var(--sl-color-gray-4);
+}
+
 /* All sidebar links and summaries: 6px radius */
 .sidebar-content a,
 .sidebar-content summary {
@@ -322,6 +347,56 @@ a[aria-current='page']:focus {
     --sl-content-pad-x: 1rem;
     --sl-content-width: 45rem;
   }
+}
+
+/* Consistent prose position.
+
+   Starlight gives the main pane the full row when a page has no "On this page"
+   panel, and centres the content inside it; pages that do have one align their
+   content beside the ToC instead. Both cap at --sl-content-width, so the column
+   is the same width either way — but it sits at a different x position, and the
+   text visibly jumps sideways as you move between the 36 pages without a ToC
+   and the 139 with one. Give both the same geometry; the ToC column simply
+   isn't drawn when there's nothing to put in it. */
+@media (min-width: 72rem) {
+  [data-has-sidebar]:not([data-has-toc]) .main-pane {
+    --sl-content-margin-inline: auto 0;
+
+    width: calc(
+      var(--sl-content-width) + (100% - var(--sl-content-width) - var(--sl-sidebar-width)) / 2
+    );
+  }
+}
+
+/* starlight-openapi repeats the tag name as the page's first h2, directly
+   under the h1 that now carries the same name (see starlight-route-data.ts).
+   The description below it is worth keeping; the duplicated heading is not. */
+.sl-markdown-content > .sl-heading-wrapper.level-h2:first-child:has(> h2#overview) {
+  display: none;
+}
+
+/* Screenshots and diagrams.
+
+   The console walkthroughs carry 15-17 images each, and they rendered as raw
+   full-bleed PNGs — no border, no radius — while every other visual element on
+   the site sits in a framed card. They read as pasted in rather than part of
+   the page. A hairline and a radius is enough to make them belong; the frame
+   also gives a tall screenshot with pale empty areas a definite edge.
+
+   starlight-image-zoom wraps content images in its own element and adds a
+   button beside them, so the img is neither a direct child of the <p> nor an
+   only-child — hence the first selector. */
+.sl-markdown-content starlight-image-zoom-zoomable > img,
+.sl-markdown-content p > img:only-child,
+.sl-markdown-content > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--obsrv-sidebar-border);
+  border-radius: 10px;
+  /* White, not the card token: several diagrams are transparent PNGs with
+     dark text, which would vanish against a dark card in dark mode. */
+  background: #ffffff;
 }
 
 /* ============================================================
@@ -603,19 +678,6 @@ a[aria-current='page']:focus {
    Pagination (prev/next) — cleaner cards
    ============================================================ */
 
-.pagination-links a {
-  border: 1px solid var(--sl-color-hairline-light);
-  border-radius: 10px;
-  background: var(--sl-color-bg);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-}
-
-.pagination-links a:hover {
-  border-color: var(--obsrv-active-border);
-  background: var(--obsrv-active-bg);
-  box-shadow: var(--obsrv-elevation-md);
-}
-
 /* ============================================================
    Footer
    ============================================================ */
@@ -707,9 +769,27 @@ a[aria-current='page']:focus {
   font-weight: 500;
 }
 
+/* Shipped vs planned was carried by colour alone — accent blue against orange —
+   which fails WCAG 1.4.1 and, with only a handful of planned items among ~30,
+   is a distinction readers stop scanning for. The label makes it survive
+   without colour, for colour-blind readers and skim-readers alike. */
 .sl-markdown-content .cap-future {
   color: var(--obsrv-orange);
   font-weight: 500;
+}
+
+.sl-markdown-content .cap-future::after {
+  content: 'Planned';
+  margin-inline-start: 0.4rem;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+  white-space: nowrap;
 }
 
 [data-theme='dark'] .sl-markdown-content .cap-future {

@@ -1,0 +1,20 @@
+---
+title: "Alerts and Recommended Actions"
+description: "Overview of alert categories covering infrastructure, ingestion, processing, querying, and storage systems."
+sidebar:
+  order: 0
+---
+
+import CardGrid from '../../../../../components/CardGrid.astro';
+
+Every alert carries an ID. The first digits place it: `10xx` infrastructure,
+`11xx` ingestion, `12xx` processing, `13xx` querying, `14xx` storage.
+
+<CardGrid cards={[
+  { title: "Infrastructure — resources", href: "/operations/alerts-and-notifications/alerts-and-recommended-actions/infra-resource-alerts/", description: "ALERT_1001–1022 — CPU, memory and node-level saturation", icon: "cpu" },
+  { title: "Infrastructure — restarts", href: "/operations/alerts-and-notifications/alerts-and-recommended-actions/infra-restart-alerts/", description: "ALERT_1023–1047 — a component restarted, and what that puts at risk", icon: "server" },
+  { title: "Ingestion", href: "/operations/alerts-and-notifications/alerts-and-recommended-actions/ingestion-alerts/", description: "ALERT_11xx — data input errors and failures in the ingestion pipeline", icon: "download" },
+  { title: "Processing", href: "/operations/alerts-and-notifications/alerts-and-recommended-actions/processing-alerts/", description: "ALERT_12xx — degradation, task failures and delays in processing", icon: "activity" },
+  { title: "Querying", href: "/operations/alerts-and-notifications/alerts-and-recommended-actions/querying-alerts/", description: "ALERT_13xx — query failures, resource usage and querying downtime", icon: "search" },
+  { title: "Storage", href: "/operations/alerts-and-notifications/alerts-and-recommended-actions/storage-alerts/", description: "ALERT_14xx — disk space, database failures and read/write errors", icon: "drive" },
+]} />

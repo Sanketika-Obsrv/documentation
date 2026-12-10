@@ -1,5 +1,6 @@
 ---
 title: "Dev Requirements"
+description: "Language, framework and repository prerequisites for building an Obsrv connector."
 sidebar:
   order: 4
 ---
@@ -35,14 +36,14 @@ git clone git@github.com:Sunbird-Obsrv/connector-sdk-scala.git
 
 1. `job-sdk-scala`
 
-```
+```bash
 cd job-sdk-scala
 mvn clean install
 ```
 
 2. `connector-sdk-scala`
 
-```
+```bash
 cd connector-sdk-scala
 mvn clean install
 ```
@@ -128,5 +129,6 @@ poetry add "obsrv[batch]"
 
 Poetry automatically creates and manages a virtual environment for your project, ensuring isolated dependencies and compatibility management.
 
+---
 
-
+**Next:** With the toolchain in place, set up the database and broker in [Obsrv base setup](/guides/connectors-developer-guide/obsrv-base-setup/).

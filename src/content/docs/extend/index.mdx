@@ -1,0 +1,18 @@
+---
+title: "Extend Obsrv"
+description: "Build custom connectors with the Connector SDK, or run your own processing logic inside the pipeline."
+sidebar:
+  order: 0
+  label: "Overview"
+---
+
+import CardGrid from '../../../components/CardGrid.astro';
+
+When Obsrv's built-in connectors and JSONata transformations aren't enough, there are two ways to
+extend it: write a connector against the SDK, or insert your own code into the dataset processing
+flow.
+
+<CardGrid cards={[
+  { title: "Custom Processing Logic", href: "/extend/custom-code-injection/", description: "Insert your own Kafka consumer/producer as a step in the event flow", icon: "code" },
+  { title: "Connectors Developer Guide", href: "/guides/connectors-developer-guide/", description: "Build, package and verify a custom connector with the Connector SDK", icon: "puzzle" },
+]} />

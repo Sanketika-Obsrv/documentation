@@ -102,7 +102,7 @@ Update the `global-values.yaml` file and replace `<domain>` with your actual acc
 * **LoadBalancer:** If Kong's service type is LoadBalancer, retrieve the Elastic IP from the console and use the following format: `Domain: <eip>.sslip.io`
 * **Accessing Kong via NodePort:** When Kong is deployed as a **NodePort** service, use the **external IP of the AKS node** and **Kong's NodePort** to access services:
 
-  ```
+  ```text
   http://<Node External IP>:<NodePort>
   ```
 
@@ -247,4 +247,4 @@ The secret value is only shown once — store it securely.
 :::
 
 **After installation, you must perform sanity testing to validate the deployment.**
-👉 Please refer to the [Sanity Checklist](/how-tos/sanity-checklist/).
+👉 Please refer to the [Sanity Checklist](/guides/installation/sanity-checklist/).

@@ -181,7 +181,7 @@ This is a pod-up sweep, not a functional check — §7.2–§7.6 verify the serv
 
 Check if the events from the source topics flow from connectors and reach the obsrv system.
 
-Use [Query Data with the Data Out API](/how-tos/query-data-out) to verify.
+Use [Query Data with the Data Out API](/data/query-data-out) to verify.
 
 ### 7.3 Query, UI & auth
 
@@ -228,7 +228,7 @@ Secor is configured to back up **all data-in points** — every ingestion topic 
 
 Beyond the base-image swap itself, every Obsrv-built service, SDK, and connector went through a dedicated vulnerability remediation pass — Trivy scans (image and filesystem/dependency-tree) plus language-specific audits (`npm audit`, `pip-audit`) — comparing the pre-2.2.0 build against the DHI-based rebuild. **Before** = the count from the scan run prior to that component's fix; **After** = the count from the same scan re-run once the fix was applied. Where a component was scanned at both the source (`pom.xml`/`package.json`/etc.) and the built-image level, only the **image-level** count is shown below — that's what's actually deployed. Components with no image of their own (SDKs/libraries consumed by other images, e.g. the connector SDKs feeding into `flink-connectors`) show their source-level scan instead.
 
-To verify these fixes hold up after deploying, run the [Sanity Checklist](/how-tos/sanity-checklist).
+To verify these fixes hold up after deploying, run the [Sanity Checklist](/guides/installation/sanity-checklist).
 
 | Component | Findings Before | Findings After |
 |---|---|---|

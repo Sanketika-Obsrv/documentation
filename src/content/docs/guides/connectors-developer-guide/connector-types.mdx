@@ -1,5 +1,6 @@
 ---
 title: "SDK Assumptions"
+description: "The package structure the SDK expects from a connector distribution, for Java/Scala and for Python."
 sidebar:
   order: 1
 ---
@@ -10,7 +11,7 @@ For the connector to work seamlessly with Obsrv, the connector package has to be
 
 **Java/Scala**
 
-```
+```text
 example-connector-0.1.0-distribution.tar.gz
 ├── libs
     └── sample-dependency.jar
@@ -26,7 +27,7 @@ example-connector-0.1.0-distribution.tar.gz
 
 **Python**
 
-```
+```text
 example-connector-0.1.0-distribution.tar.gz
 ├── libs # optional
     └── sample-dependency.jar
@@ -53,3 +54,6 @@ example-connector-0.1.0-distribution.tar.gz
 
 The batch connector expects a [Spark DataFrame](https://spark.apache.org/docs/latest/sql-programming-guide.html#datasets-and-dataframes) when its returned to the SDK
 
+---
+
+**Next:** Next: the [files the SDK expects](/guides/connectors-developer-guide/required-files/) in that package, and the [interfaces](/guides/connectors-developer-guide/interfaces/) your connector implements.

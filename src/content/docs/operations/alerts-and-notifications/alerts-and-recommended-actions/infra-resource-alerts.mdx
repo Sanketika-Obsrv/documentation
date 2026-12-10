@@ -1,0 +1,763 @@
+---
+title: "Infrastructure Resource Alerts"
+description: "Alert rules for CPU, memory and node-level saturation across Obsrv infrastructure, with impact, causes and recommended actions."
+sidebar:
+  order: 1
+  label: "Infrastructure — resources"
+# Every alert is an h3 under a category h2; listing all of them in the contents
+# panel buried the categories, which are the level worth navigating by.
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 2
+---
+
+`ALERT_1001` to `ALERT_1022`. A component — or the cluster node beneath it — is
+consuming more CPU or memory than its allocation allows. For a component that
+has restarted rather than saturated, see
+[infrastructure restart alerts](/operations/alerts-and-notifications/alerts-and-recommended-actions/infra-restart-alerts/).
+
+## High CPU usage
+
+A service is consuming more CPU than its allocation allows. The recommended actions are broadly the same across components: check allocation, confirm autoscaling is enabled, then find what is driving the load.
+
+### ALERT\_1001: [KAFKA]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** Kafka Data Processing
+
+**Impact Summary:** High CPU usage in Kafka may disrupt the data ingestion process, causing delays in data being processed and affecting the real-time flow of data into the dataset.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: Kafka[]`
+
+---
+
+### ALERT\_1002: [VALKEY DENORM]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** Valkey Caching Service
+
+**Impact Summary:** High CPU usage in Valkey may stop the caching of new data, causing delays in processing real-time data and preventing new data from being queried.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: Valkey[]`
+
+---
+
+### ALERT\_1003: [VALKEY DEDUPE]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** Valkey Caching Service
+
+**Impact Summary:** High CPU usage in Valkey may stop the caching of new data, causing delays in processing real-time data and preventing new data from being queried.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: Valkey[]`
+
+---
+
+### ALERT\_1004: [DRUID HISTORICAL]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** Druid Historical Nodes
+
+**Impact Summary:** High CPU usage in Druid Historicals can affect the ability to access old segments, leading to delayed or incomplete query results.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: Druid[Historicals]`
+
+---
+
+### ALERT\_1005: [DRUID INDEXER]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** Druid Indexer Nodes
+
+**Impact Summary:** High CPU usage in Druid Indexer can interrupt data ingestion, making real-time data unavailable for querying.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: Druid[Indexer]`
+
+---
+
+### ALERT\_1006: [DRUID OVERLORD]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** Druid Overlord Node
+
+**Impact Summary:** High CPU usage in Druid Overlord can interrupt the handling of ingestion tasks, leading to delays or loss of new data, and impacting real-time data querying.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: Druid[Overlord]`
+
+---
+
+### ALERT\_1007: [DRUID BROKER]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** Druid Broker Nodes
+
+**Impact Summary:** High CPU usage in Druid Broker can cause query routing issues, leading to delays while querying the data.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: Druid[Broker]`
+
+---
+
+### ALERT\_1008: [PROMETHEUS]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** Prometheus Monitoring Service
+
+**Impact Summary:** High CPU usage in Prometheus can cause delays in collecting and processing metrics, potentially leading to slower response times for queries and incomplete data for monitoring and alerting.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: Prometheus[]`
+
+---
+
+### ALERT\_1009: [GRAFANA]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** Grafana Visualization Service
+
+**Impact Summary:** High CPU usage in Grafana can lead to delayed alerting, affecting the monitoring and analysis of system metrics.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: Grafana[]`
+
+---
+
+### [LOKI]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** Loki Logging Service
+
+**Impact Summary:** High CPU usage in Loki can delay log ingestion and querying, impacting real-time log visibility and troubleshooting.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: Loki[]`
+
+---
+
+### [POSTGRES]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** PostgreSQL Database Service
+
+**Impact Summary:** High CPU usage in PostgreSQL can lead to slow query performance and potential application timeouts, affecting data access and overall system responsiveness.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: Postgres[]`
+
+---
+
+### [API SERVICE]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** API Service
+
+**Impact Summary:** High CPU usage in API service can cause slower response times, failed requests, potentially affecting service availability.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: API Service[]`
+
+---
+
+### INFRA\_SECOR\_012: [SECOR BACKUP]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** Secor Backup Service
+
+**Impact Summary:** High CPU usage in Secor can delay Kafka topic backups to cloud storage, increasing the risk of data loss during outages or failures.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: Secor[]`
+
+---
+
+### INFRA\_KAFKA\_MSG\_EXPORTER\_013: [KAFKA MESSAGE EXPORTER]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** Kafka Message Exporter Service
+
+**Impact Summary:** High CPU usage in Kafka Message Exporter can result in delayed or missing metric exports to Prometheus, impacting monitoring accuracy.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: Kafka message exporter[]`
+
+---
+
+### ALERT\_1010: [UNIFIED PIPELINE]: High CPU Usage Detected. System Under Heavy Load.
+
+
+**Severity:** `warning`
+
+**Affected System:** Unified Data Processing Pipeline
+
+**Impact Summary:** High CPU usage in the Unified pipeline can interrupt the processing of real-time data, making it unavailable for querying.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Manually allocate more CPU if necessary.
+- Enable auto-scaling if it is not enabled.
+- Identify the root cause of why the service is consuming high CPU.
+- Monitor CPU usage closely.
+- For further assistance, contact administrative support.
+
+**Component:** `Infra: Unified pipeline[]`
+
+---
+
+
+## High memory usage
+
+A service is approaching its memory limit and risks being evicted or restarted.
+
+### ALERT\_1011: [KAFKA]: High Memory Usage Detected. System Could Become Unstable.
+
+
+**Severity:** `warning`
+
+**Affected System:** Kafka Data Processing
+
+**Impact Summary:** High Memory usage in Kafka may disrupt the data ingestion process, causing delays in data being processed and affecting the real-time flow of data into the dataset.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Allocate more memory if necessary or enable auto-scaling if it is not enabled.
+- Monitor the memory usage closely.
+- Identify the root cause of why the service is consuming high memory.
+- For more assistance, contact the administrative support.
+
+**Component:** `Infra: Kafka[]`
+
+---
+
+### ALERT\_1012: [VALKEY DENORM]: High Memory Usage Detected. System Could Become Unstable.
+
+
+**Severity:** `warning`
+
+**Affected System:** Valkey Caching Service
+
+**Impact Summary:** High Memory usage in Valkey may stop the caching of new data, causing delays in processing real-time data and preventing new data from being queried.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Allocate more memory if necessary or enable auto-scaling if it is not enabled.
+- Monitor the memory usage closely.
+- Identify the root cause of why the service is consuming high memory.
+- For more assistance, contact the administrative support.
+
+**Component:** `Infra: Valkey[]`
+
+---
+
+### ALERT\_1013: [VALKEY DEDUPE]: High Memory Usage Detected. System Could Become Unstable.
+
+
+**Severity:** `warning`
+
+**Affected System:** Valkey Caching Service
+
+**Impact Summary:** High Memory usage in Valkey may stop the caching of new data, causing delays in processing real-time data and preventing new data from being queried.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Allocate more memory if necessary or enable auto-scaling if it is not enabled.
+- Monitor the memory usage closely.
+- Identify the root cause of why the service is consuming high memory.
+- For more assistance, contact the administrative support.
+
+**Component:** `Infra: Valkey[]`
+
+---
+
+### ALERT\_1014: [DRUID\_HISTORICAL]: High Memory Usage Detected. System Could Become Unstable.
+
+
+**Severity:** `warning`
+
+**Affected System:** Druid Historical Nodes
+
+**Impact Summary:** High Memory usage in Druid Historicals can affect the ability to access old segments, leading to delayed or incomplete query results.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Allocate more memory if necessary or enable auto-scaling if it is not enabled.
+- Monitor the memory usage closely.
+- Identify the root cause of why the service is consuming high memory.
+- For more assistance, contact the administrative support.
+
+**Component:** `Infra: Druid[Historicals]`
+
+---
+
+### ALERT\_1015: [DRUID INDEXER]: High Memory Usage Detected. System Could Become Unstable.
+
+
+**Severity:** `warning`
+
+**Affected System:** Druid Indexer Nodes
+
+**Impact Summary:** High Memory usage in Druid Indexer can interrupt data ingestion, making real-time data unavailable for querying.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Allocate more memory if necessary or enable auto-scaling if it is not enabled.
+- Monitor the memory usage closely.
+- Identify the root cause of why the service is consuming high memory.
+- For more assistance, contact the administrative support.
+
+**Component:** `Infra: Druid[Indexer]`
+
+---
+
+### ALERT\_1016: [DRUID OVERLORD]: High Memory Usage Detected. System Could Become Unstable.
+
+
+**Severity:** `warning`
+
+**Affected System:** Druid Overlord Node
+
+**Impact Summary:** High memory usage in Druid Overlord can interrupt the handling of ingestion tasks, leading to delays or loss of new data, and impacting real-time data querying.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Allocate more memory if necessary or enable auto-scaling if it is not enabled.
+- Monitor the memory usage closely.
+- Identify the root cause of why the service is consuming high memory.
+- For more assistance, contact the administrative support.
+
+**Component:** `Infra: Druid[Overlord]`
+
+---
+
+### ALERT\_1017: [DRUID BROKER]: High Memory Usage Detected. System Could Become Unstable.
+
+
+**Severity:** `warning`
+
+**Affected System:** Druid Broker Nodes
+
+**Impact Summary:** High memory usage in Druid Broker can cause query routing issues, leading to delays while querying the data.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Allocate more memory if necessary or enable auto-scaling if it is not enabled.
+- Monitor the memory usage closely.
+- Identify the root cause of why the service is consuming high memory.
+- For more assistance, contact the administrative support.
+
+**Component:** `Infra: Druid[Broker]`
+
+---
+
+### ALERT\_1018: [PROMETHEUS]: High Memory Usage Detected. System Could Become Unstable.
+
+
+**Severity:** `warning`
+
+**Affected System:** Prometheus Monitoring Service
+
+**Impact Summary:** High Memory usage in Prometheus can cause delays in collecting and processing metrics, potentially leading to slower response times for queries and incomplete data for monitoring and alerting.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Allocate more memory if necessary or enable auto-scaling if it is not enabled.
+- Monitor the memory usage closely.
+- Identify the root cause of why the service is consuming high memory.
+- For more assistance, contact the administrative support.
+
+**Component:** `Infra: Prometheus[]`
+
+---
+
+### ALERT\_1019: [GRAFANA]: High Memory Usage Detected. System Could Become Unstable.
+
+
+**Severity:** `warning`
+
+**Affected System:** Grafana Visualization Service
+
+**Impact Summary:** High Memory usage in Grafana can lead to delayed alerting, affecting the monitoring and analysis of system metrics.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Allocate more memory if necessary or enable auto-scaling if it is not enabled.
+- Monitor the memory usage closely.
+- Identify the root cause of why the service is consuming high memory.
+- For more assistance, contact the administrative support.
+
+**Component:** `Infra: Grafana[]`
+
+---
+
+### INFRA\_LOKI\_023: [LOKI]: High Memory Usage Detected. System Could Become Unstable.
+
+
+**Severity:** `warning`
+
+**Affected System:** Loki Logging Service
+
+**Impact Summary:** High memory usage in Loki can delay log ingestion and querying, impacting real-time log visibility and troubleshooting.
+
+**Component:** `Infra: Loki[]`
+
+---
+
+### ALERT\_1020: [UNIFIED\_PIPELINE]: High Memory Usage Detected. System Could Become Unstable.
+
+
+**Severity:** `warning`
+
+**Affected System:** Unified Data Processing Pipeline
+
+**Impact Summary:** High memory usage in the Unified pipeline can interrupt the processing of real-time data, making it unavailable for querying.
+
+**Causes:**
+
+- The system is running out of resources due to insufficient resource allocation.
+- Autoscaling might not be enabled.
+- A high volume of data might be processed and queried.
+
+**Actions:**
+
+- Allocate more memory if necessary or enable auto-scaling if it is not enabled.
+- Monitor the memory usage closely.
+- Identify the root cause of why the service is consuming high memory.
+- For more assistance, contact the administrative support.
+
+**Component:** `Infra: Unified Pipeline[]`
+
+---
+
+
+## Cluster node pressure
+
+Node-level CPU and memory saturation across the Kubernetes cluster. These fire when the nodes themselves are constrained, not an individual service.
+
+### ALERT\_1021: [KUBERNETES NODE]: High CPU usage is detected in the Cluster Nodes.
+
+
+**Severity:** `warning`
+
+**Affected System:** Kubernetes Nodes
+
+**Impact Summary:** Persistent high CPU usage can cause Kubernetes nodes to become under pressure, leading to pod throttling, evictions, or failed launches, impacting overall cluster health.
+
+**Causes:**
+
+- The system could be running out of resources (CPU, Memory and Disk).
+- The system might be encountering functional errors.
+- Could be invalid configurations causing system to restart.
+
+**Actions:**
+
+- Monitor CPU, memory, and disk usage closely.
+- Check for any errors from the logs of loki instance.
+- Manually restart the service or pod to check if the issue persists.
+- Ensure all required variables and configurations are correctly set.
+- For more assistance, contact the administrative support with logs.
+
+**Component:** `Infra: Kubernetes Node[]`
+
+---
+
+### ALERT\_1022: [KUBERNETES NODE]: High memory usage is detected in Cluster Nodes.
+
+
+**Severity:** `warning`
+
+**Affected System:** Kubernetes Nodes
+
+**Impact Summary:** Persistent high memory usage has led to resource exhaustion, causing performance degradation and potential failures in services.
+
+**Causes:**
+
+- The system could be running out of resources (CPU, Memory and Disk).
+- The system might be encountering functional errors.
+- Could be invalid configurations causing system to restart.
+
+**Actions:**
+
+- Monitor CPU, memory, and disk usage closely.
+- Check for any errors from the logs of loki instance.
+- Manually restart the service or pod to check if the issue persists.
+- Ensure all required variables and configurations are correctly set.
+- For more assistance, contact the administrative support with logs.
+
+**Component:** `Infra: Kubernetes Node[]`
+
+---

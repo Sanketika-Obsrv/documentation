@@ -1,0 +1,21 @@
+---
+title: "Working with Data"
+description: "Get data into Obsrv, shape it, and query it back — through the console or the APIs."
+sidebar:
+  order: 0
+  label: "Overview"
+---
+
+import CardGrid from '../../../components/CardGrid.astro';
+
+Everything you do once Obsrv is running: connect a source, define a dataset, publish it, and read
+the data back. These pages follow that order — if this is your first dataset, start with the
+[Product Walkthrough](/guides/product-walkthrough/) to see the whole flow in two minutes.
+
+<CardGrid cards={[
+  { title: "Management Console", href: "/data/management-console-guide/", description: "Manage datasets, connectors and system operations from the web UI", icon: "monitor" },
+  { title: "Create a Dataset", href: "/data/create-a-dataset/", description: "Define structure, ingestion, processing and storage, then publish", icon: "database" },
+  { title: "Register a Connector", href: "/data/register-a-connector/", description: "Pull data in from an external system", icon: "plug" },
+  { title: "Example Datasets", href: "/data/example-datasets/", description: "Working samples to copy from", icon: "boxes" },
+  { title: "Query Data with the Data Out API", href: "/data/query-data-out/", description: "Run SQL queries and joins against Druid", icon: "search" },
+]} />

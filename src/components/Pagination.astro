@@ -1,0 +1,176 @@
+---
+/**
+ * Previous / next links at the foot of a page.
+ *
+ * Starlight's default renders each one as a bordered, shadowed card with the
+ * page title at --sl-text-2xl — larger than any heading in the body below the
+ * h1. Two of those at the end of every page competed with the content they were
+ * following, and on long titles ("Obsrv Error Codes and Resolution") the block
+ * grew taller than some of the sections above it.
+ *
+ * This is a quiet footer row instead: a hairline, a small eyebrow for direction,
+ * and the destination at body size. It is a continuation cue, not a call to
+ * action, and it should read like one.
+ */
+const { dir, pagination } = Astro.locals.starlightRoute;
+const { prev, next } = pagination;
+const isRtl = dir === 'rtl';
+---
+
+{
+  (prev || next) && (
+    <nav class="page-nav print:hidden" dir={dir} aria-label="Previous and next page">
+      {prev ? (
+        <a href={prev.href} rel="prev" class="page-nav__link page-nav__link--prev">
+          <span class="page-nav__label">
+            <svg
+              class="page-nav__arrow"
+              xmlns="http://www.w3.org/2000/svg"
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d={isRtl ? 'm9 18 6-6-6-6' : 'm15 18-6-6 6-6'} />
+            </svg>
+            Previous
+          </span>
+          <span class="page-nav__title">{prev.label}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+
+      {next && (
+        <a href={next.href} rel="next" class="page-nav__link page-nav__link--next">
+          <span class="page-nav__label">
+            Next
+            <svg
+              class="page-nav__arrow"
+              xmlns="http://www.w3.org/2000/svg"
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d={isRtl ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'} />
+            </svg>
+          </span>
+          <span class="page-nav__title">{next.label}</span>
+        </a>
+      )}
+    </nav>
+  )
+}
+
+<style>
+  .page-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 2rem;
+    margin-top: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--obsrv-sidebar-border);
+  }
+
+  .page-nav__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+    padding: 0.4rem 0.5rem;
+    margin-inline: -0.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+
+  .page-nav__link--next {
+    align-items: flex-end;
+    text-align: end;
+  }
+
+  .page-nav__link:hover {
+    background: var(--obsrv-active-bg);
+  }
+
+  .page-nav__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--sl-color-gray-3);
+  }
+
+  /* A small nudge in the direction of travel, so the arrow says something on
+     hover rather than just sitting there. */
+  .page-nav__arrow {
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+  }
+
+  .page-nav__link--prev:hover .page-nav__arrow {
+    transform: translateX(-2px);
+  }
+
+  .page-nav__link--next:hover .page-nav__arrow {
+    transform: translateX(2px);
+  }
+
+  :global([dir='rtl']) .page-nav__link--prev:hover .page-nav__arrow {
+    transform: translateX(2px);
+  }
+
+  :global([dir='rtl']) .page-nav__link--next:hover .page-nav__arrow {
+    transform: translateX(-2px);
+  }
+
+  /* Body size, not 2xl: the destination is a label, not a heading. Two lines
+     at most so a long title cannot reshape the row. */
+  .page-nav__title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: var(--sl-text-base);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--sl-color-white);
+    transition: color 0.15s ease;
+  }
+
+  .page-nav__link:hover .page-nav__title,
+  .page-nav__link:hover .page-nav__label {
+    color: var(--obsrv-active-text);
+  }
+
+  /* Side by side needs room for two titles; below that, stack them. */
+  @media (max-width: 50rem) {
+    .page-nav {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+
+    .page-nav__link--next {
+      align-items: flex-start;
+      text-align: start;
+    }
+
+    .page-nav__link--next .page-nav__label {
+      flex-direction: row-reverse;
+    }
+  }
+</style>

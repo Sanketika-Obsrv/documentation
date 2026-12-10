@@ -1,6 +1,9 @@
 ---
 title: "AWS Installation Guide"
 description: Instructions to install Obsrv on AWS infra
+sidebar:
+  order: 0
+  label: "AWS"
 ---
 
 This guide provides detailed, step-by-step instructions for installing and configuring Obsrv on AWS, utilizing Terraform, Terragrunt, and Helm.
@@ -325,3 +328,7 @@ kubectl logs -f <pod-name> -n <namespace>
 ***
 
 By following these steps, you will ensure a successful installation and configuration of Obsrv on AWS.
+
+---
+
+**Next:** Next: apply the [AWS IAM policy](/guides/installation/aws-installation-guide/aws-iam-policy/), review the [networking architecture](/guides/installation/aws-installation-guide/aws-cloud-networking-architecture/), then install with the [Helm charts](/guides/installation/aws-installation-guide/aws-installation-helm-charts/). Finish on the [sanity checklist](/guides/installation/sanity-checklist/).

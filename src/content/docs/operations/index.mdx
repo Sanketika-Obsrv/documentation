@@ -1,0 +1,21 @@
+---
+title: "Operations"
+description: "Run Obsrv in production — alerts, troubleshooting, backup, scaling and migration."
+sidebar:
+  order: 0
+  label: "Overview"
+---
+
+import CardGrid from '../../../components/CardGrid.astro';
+
+Day-two operations for a running Obsrv cluster. If an alert has just fired, start with
+[Alerts and Recommended Actions](/operations/alerts-and-notifications/alerts-and-recommended-actions/),
+then work through [Troubleshoot](/operations/troubleshoot/).
+
+<CardGrid cards={[
+  { title: "Alerts and Notifications", href: "/operations/alerts-and-notifications/", description: "Configure alerts, notification channels, and recommended actions", icon: "bell" },
+  { title: "Troubleshoot", href: "/operations/troubleshoot/", description: "Diagnose and fix common infrastructure issues, with error-code lookup", icon: "wrench" },
+  { title: "Backup and Restoration", href: "/operations/data-backup-and-restoration/", description: "Restore Obsrv from backups", icon: "archive" },
+  { title: "Scale Infrastructure", href: "/operations/scale-infrastructure/", description: "Scale critical infrastructure services up and down (Pro Feature)", icon: "trending" },
+  { title: "Migration Guides", href: "/operations/migration-guide/", description: "Move between Obsrv versions", icon: "migrate" },
+]} />

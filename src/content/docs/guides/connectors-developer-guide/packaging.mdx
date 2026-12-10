@@ -1,5 +1,6 @@
 ---
 title: "Packaging Guide"
+description: "Laying out and building a connector package with Maven, for both stream and batch connectors."
 sidebar:
   order: 8
 ---
@@ -130,7 +131,7 @@ Run `mvn clean package` to generate the distribution
 
 The contents of the distribution should be in the following format
 
-```
+```text
 example-connector-0.1.0-distribution.tar.gz
 ├── example_connector.jar
 ├── alerts.yaml
@@ -222,7 +223,7 @@ Run `mvn clean package` to generate the distribution
 
 The contents of the distribution should be in the following format
 
-```
+```text
 example-connector-0.1.0-distribution.tar.gz
 ├── libs
     └── sample-dependency.jar
@@ -321,7 +322,7 @@ Run `poetry run package` to build the distribution that can be installed on Obsr
 
 The contents of the distribution should be in the following format
 
-```
+```text
 example-connector-0.1.0-distribution.tar.gz
 ├── libs
     └── sample-dependency.jar
@@ -334,3 +335,7 @@ example-connector-0.1.0-distribution.tar.gz
 ├── ui-config.json
 └── icon.svg
 ```
+
+---
+
+**Next:** With the package built, [verify it](/guides/connectors-developer-guide/verifying/) against a running Obsrv, then [register it](/data/register-a-connector/).

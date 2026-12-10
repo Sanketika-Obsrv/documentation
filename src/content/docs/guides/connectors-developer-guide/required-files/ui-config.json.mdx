@@ -5,7 +5,7 @@ description: >-
   structure ui-config.json files used for auto-generating UIs for connectors.
 ---
 
-### General Overview
+## General Overview
 
 1. **JSON Schema Standard**:
    * The file follows the **JSON Schema** standard (`type`, `properties`, `required`, etc.).
@@ -24,9 +24,9 @@ description: >-
 
 ***
 
-### Core Sections in the `ui-config.json`
+## Core Sections in the `ui-config.json`
 
-#### **1. Metadata**
+### **1. Metadata**
 
 * `title`: Title displayed in the UI.
 * `description`: Brief summary of the connector setup.
@@ -40,7 +40,7 @@ description: >-
 }
 ```
 
-#### **2. Properties**
+### **2. Properties**
 
 Each property represents a field in the UI. Define its type, validation rules, and additional UI hints.
 
@@ -56,7 +56,7 @@ Each property represents a field in the UI. Define its type, validation rules, a
 }
 ```
 
-#### **Field Attributes**
+### **Field Attributes**
 
 * **`type`**: Data type (e.g., `string`, `enum`).
 * **`description`**: Short subtext visible below the field.
@@ -68,7 +68,7 @@ Each property represents a field in the UI. Define its type, validation rules, a
 
 ***
 
-### Example Fields
+## Example Fields
 
 Below are sample configurations for common Kafka connector fields:
 
@@ -87,7 +87,7 @@ Below are sample configurations for common Kafka connector fields:
 
 ***
 
-### Required Fields
+## Required Fields
 
 Specify the list of fields mandatory for the configuration:
 
@@ -103,7 +103,7 @@ Specify the list of fields mandatory for the configuration:
 
 ***
 
-### Best Practices
+## Best Practices
 
 1. **Descriptive Text**:
    * Ensure `description` and `helptext` are clear and concise.
@@ -117,7 +117,7 @@ Specify the list of fields mandatory for the configuration:
 
 ***
 
-### Example JSON
+## Example JSON
 
 Here’s a full example for a Kafka connector:
 
@@ -168,7 +168,7 @@ Here’s a full example for a Kafka connector:
 
 ***
 
-### Structure for Multi-Tenant Configurations
+## Structure for Multi-Tenant Configurations
 
 A multi-tenant connector's `ui-config.json` organizes configurations under source-specific keys. Each key contains the UI configuration specific to that source, using the same schema as single-source connectors.
 
@@ -246,7 +246,7 @@ Using object store connectors ui-config.json file:
 
 ***
 
-### Guidelines for Multi-Tenant Connectors
+## Guidelines for Multi-Tenant Connectors
 
 1. **Source-Specific Keys**:
    * Use keys like to represent each source. For ex: an object store connector pulling data from multiple storage types can use the keys `aws-s3`, `azure-blob`, or `gcp-storage`
@@ -261,7 +261,7 @@ Using object store connectors ui-config.json file:
 
 ***
 
-#### Best Practices for Multi-Tenant Configurations
+### Best Practices for Multi-Tenant Configurations
 
 1. **Clearly Defined Source Keys**:
    * Use meaningful and consistent source identifiers (e.g., `aws-s3`, `azure-blob`).
@@ -272,3 +272,6 @@ Using object store connectors ui-config.json file:
 4. **Validation**:
    * Ensure each source configuration has clear validation rules and `required` fields.
 
+---
+
+**Next:** See the other files the SDK expects in [required files](/guides/connectors-developer-guide/required-files/).

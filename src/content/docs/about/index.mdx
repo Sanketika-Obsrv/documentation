@@ -1,0 +1,20 @@
+---
+title: "About"
+description: "Where Obsrv is going, who runs it in production, how it performs, and how to take part."
+sidebar:
+  order: 0
+---
+
+import CardGrid from '../../../components/CardGrid.astro';
+
+Background on the project rather than instructions for using it: what has shipped,
+what is planned, who is running Obsrv at scale, and how to get involved.
+
+<CardGrid cards={[
+  { title: "Roadmap", href: "/explore/roadmap/2026-27/", description: "Features released, in progress, and planned", icon: "map" },
+  { title: "Case Studies", href: "/explore/case-studies/", description: "Obsrv in production, from population-scale learning analytics to IoT", icon: "chart" },
+  { title: "Performance Benchmarks", href: "/explore/performance-benchmarks/", description: "Measured throughput and latency", icon: "gauge" },
+  { title: "Community", href: "/community/", description: "Discord, GitHub, and how to take part", icon: "radio" },
+  { title: "Contributing", href: "/about/contributing/", description: "Fork, clone, build and run Obsrv from source", icon: "terminal" },
+  { title: "Previous Versions", href: "/previous-versions/", description: "The frozen Sunbird 5.0-era documentation archive", icon: "archive" },
+]} />

@@ -1,12 +1,41 @@
 ---
 import type { Props } from '@astrojs/starlight/props';
+import { getLatestRelease } from '../utils/latest-release';
+
+/* The docs describe one version of Obsrv, but nothing on the page said which.
+   A reader on the Quickstart or an install guide had no way to tell whether the
+   instructions matched the build they were running without going to Releases
+   and inferring it. The badge sits next to the logo so it is answerable from
+   any page, and links to that release's notes. Derived from the release-notes
+   pages, so it cannot fall out of step with them. */
+const latest = await getLatestRelease();
 ---
 
-<a href={import.meta.env.BASE_URL} class="site-title" aria-label="Obsrv">
-  <img src={`${import.meta.env.BASE_URL}obsrv-logo.png`} alt="Obsrv" class="site-logo" />
-</a>
+<div class="site-title-group">
+  <a href={import.meta.env.BASE_URL} class="site-title" aria-label="Obsrv">
+    <img src={`${import.meta.env.BASE_URL}obsrv-logo.png`} alt="Obsrv" class="site-logo" />
+  </a>
+
+  {
+    latest && (
+      <a
+        class="version-badge"
+        href={latest.href}
+        aria-label={`Obsrv ${latest.version} — latest release notes`}
+      >
+        v{latest.version}
+      </a>
+    )
+  }
+</div>
 
 <style>
+  .site-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
   .site-title {
     display: flex;
     align-items: center;
@@ -21,5 +50,37 @@ import type { Props } from '@astrojs/starlight/props';
     outline: 2px solid var(--sl-color-accent);
     outline-offset: 2px;
     border-radius: 4px;
+  }
+
+  /* Quiet by default — it is an answer to "which version?", not a call to
+     action, so it should not compete with the logo or the search field. */
+  .version-badge {
+    flex-shrink: 0;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--obsrv-sidebar-border);
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .version-badge:hover,
+  .version-badge:focus-visible {
+    color: var(--obsrv-active-text);
+    border-color: var(--obsrv-active-border);
+  }
+
+  /* The header is tight on phones and the logo has to win. */
+  @media (max-width: 30rem) {
+    .version-badge {
+      display: none;
+    }
   }
 </style>

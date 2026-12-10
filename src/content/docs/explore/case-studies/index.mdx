@@ -2,7 +2,18 @@
 title: "Case Studies"
 description: Real-world scenarios demonstrating the applications of Obsrv
 sidebar:
-  order: 2
-  hidden: true
+  order: 0
+  label: "Case Studies"
 ---
 
+import CardGrid from '../../../../components/CardGrid.astro';
+
+Obsrv running in production, across three very different shapes of data: daily
+agricultural advisories, population-scale learning analytics, and continuous IoT
+sensor streams.
+
+<CardGrid cards={[
+  { title: "Agri Climate Advisory", href: "/explore/case-studies/agri-climate-advisory/", description: "Climate-smart agriculture powered by real-time data", icon: "leaf" },
+  { title: "Learning Analytics at Population Scale", href: "/explore/case-studies/learning-analytics-at-population-scale/", description: "2B events/day on DIKSHA, India's national learning platform", icon: "graduation" },
+  { title: "IOT Observations Infra", href: "/explore/case-studies/iot-observations-infra/", description: "Real-time IOT sensor data at scale", icon: "radio" },
+]} />

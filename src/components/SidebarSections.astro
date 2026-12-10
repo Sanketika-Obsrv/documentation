@@ -1,0 +1,194 @@
+---
+/**
+ * The whole sidebar menu: every section as a fixed row, with the active
+ * section's pages expanded inline directly beneath its own row.
+ *
+ * Two earlier shapes were wrong in opposite ways. A plain accordion let every
+ * section expand, nested three deep, so opening Operations pushed the sections
+ * below it off-screen and the menu's height depended on click history.
+ * Splitting the tree into a separate panel underneath the section list fixed
+ * the height but detached the result from its cause: you clicked a row near the
+ * top and its contents appeared below a nine-row list and a divider, far from
+ * where you were looking.
+ *
+ * So: one list, and only the section you are actually in expands — in place.
+ * The section list stays a constant, the sub-tree appears where you clicked,
+ * and nesting is capped at two levels inside it.
+ */
+import { SECTION_ICONS_BY_LABEL as SECTION_ICONS } from '../icons/sections';
+import SidebarBadge from './SidebarBadge.astro';
+import SidebarSublist from './SidebarSublist.astro';
+
+export interface Section {
+  label: string;
+  href: string | undefined;
+  isActive: boolean;
+  badge: { text: string; variant: string; class?: string } | undefined;
+  /* Starlight's own SidebarEntry type; kept opaque here because this component
+     only counts them and hands them to SidebarSublist, which owns the shape. */
+  entries: readonly unknown[];
+  /** True only when this section's own overview page is the current page. */
+  isCurrentPage: boolean;
+  /** Cluster heading to print above this section, if it starts one. */
+  heading?: string | undefined;
+}
+
+interface Props {
+  sections: Section[];
+}
+
+const { sections } = Astro.props;
+---
+
+<nav class="sections" aria-label="Documentation sections">
+  <ul>
+    {
+      sections.map((section) => (
+        <li>
+          {section.heading && <p class="cluster">{section.heading}</p>}
+          <a
+            href={section.href}
+            class:list={{ 'section-row': true, active: section.isActive }}
+            aria-current={section.isCurrentPage ? 'page' : undefined}
+          >
+            {SECTION_ICONS[section.label] && (
+              <svg
+                class="section-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={SECTION_ICONS[section.label]}
+              />
+            )}
+            <span class="section-label">{section.label}</span>
+            {section.badge && <SidebarBadge badge={section.badge} />}
+          </a>
+
+          {section.isActive && section.entries.length > 0 && (
+            <div class="section-tree">
+              <SidebarSublist sublist={section.entries as never} />
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .sections ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .sections li + li {
+    margin-top: 1px;
+  }
+
+  /* Cluster heading. Not a control — it never expands and isn't clickable —
+     so it is styled as a quiet label rather than a row: no hover, no padding
+     box, and small enough that the section rows under it stay the things the
+     eye lands on. */
+  .cluster {
+    margin: 0.95rem 0 0.3rem;
+    padding-inline: 0.55rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--sl-color-gray-3);
+  }
+
+  .sections li:first-child .cluster {
+    margin-top: 0;
+  }
+
+  .section-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.55rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    line-height: 1.3;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .section-icon {
+    flex-shrink: 0;
+    opacity: 0.5;
+    transition: opacity 0.15s ease;
+  }
+
+  /* One line, always. A wrapped section row breaks the fixed rhythm that makes
+     this list scannable, and these labels are short enough never to need two. */
+  .section-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .section-row:hover {
+    background: var(--obsrv-active-bg);
+    color: var(--obsrv-active-text);
+  }
+
+  .section-row:focus-visible {
+    background: var(--obsrv-active-bg);
+    color: var(--obsrv-active-text);
+    outline: 2px solid var(--obsrv-active-text);
+    outline-offset: -2px;
+  }
+
+  /* Touch targets — see the matching rule in SidebarSublist. */
+  @media (max-width: 49.9375rem) {
+    .section-row {
+      padding-block: 0.6rem;
+      font-size: var(--sl-text-base);
+    }
+
+    .cluster {
+      margin-top: 1.2rem;
+    }
+  }
+
+  .section-row:hover .section-icon,
+  .section-row:focus-visible .section-icon {
+    opacity: 0.85;
+  }
+
+  .section-row.active {
+    color: var(--obsrv-active-text);
+    font-weight: 600;
+  }
+
+  .section-row.active .section-icon {
+    opacity: 1;
+  }
+
+  /* The expanded section's pages. Indented to start under its label rather
+     than its icon, and tied to the row above by a rail, so the sub-tree reads
+     as belonging to the row it opened from. */
+  .section-tree {
+    margin: 0.15rem 0 0.55rem;
+    margin-inline-start: 1.3rem;
+    padding-inline-start: 0.55rem;
+    border-inline-start: 1px solid var(--obsrv-active-border);
+  }
+</style>

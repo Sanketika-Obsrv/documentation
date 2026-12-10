@@ -1,6 +1,20 @@
 ---
 title: "Classes"
+description: "The SDK classes a connector implementation works with — context, state, stats, metrics and error data."
 sidebar:
-  order: 6
+  order: 0
+  label: "Classes"
 ---
 
+import CardGrid from '../../../../../components/CardGrid.astro';
+
+The classes passed to a connector at runtime. `ConnectorContext` arrives with
+every invocation; the rest are what you read from and write back to.
+
+<CardGrid cards={[
+  { title: "ConnectorContext", href: "/guides/connectors-developer-guide/classes/connectorcontext-class/", description: "Connector identity and configuration for the current run", icon: "layers" },
+  { title: "ConnectorState", href: "/guides/connectors-developer-guide/classes/connectorstate-class/", description: "State carried between connector runs", icon: "database" },
+  { title: "ConnectorStats", href: "/guides/connectors-developer-guide/classes/connectorstats-class/", description: "Run statistics reported back to Obsrv", icon: "chart" },
+  { title: "ErrorData", href: "/guides/connectors-developer-guide/classes/errordata-class/", description: "Structured errors a connector emits", icon: "shield" },
+  { title: "MetricData", href: "/guides/connectors-developer-guide/classes/metricdata-class/", description: "Metrics a connector emits during a run", icon: "activity" },
+]} />
