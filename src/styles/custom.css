@@ -647,19 +647,6 @@ a[aria-current='page']:focus {
    Pagination (prev/next) — cleaner cards
    ============================================================ */
 
-.pagination-links a {
-  border: 1px solid var(--sl-color-hairline-light);
-  border-radius: 10px;
-  background: var(--sl-color-bg);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-}
-
-.pagination-links a:hover {
-  border-color: var(--obsrv-active-border);
-  background: var(--obsrv-active-bg);
-  box-shadow: var(--obsrv-elevation-md);
-}
-
 /* ============================================================
    Footer
    ============================================================ */

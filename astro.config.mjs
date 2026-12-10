@@ -181,6 +181,7 @@ export default defineConfig({
         SiteTitle: './src/components/SiteTitle.astro',
         Sidebar: './src/components/Sidebar.astro',
         PageTitle: './src/components/PageTitle.astro',
+        Pagination: './src/components/Pagination.astro',
         TableOfContents: './src/components/TableOfContents.astro',
       },
       sidebar: [
