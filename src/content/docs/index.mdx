@@ -12,8 +12,9 @@ A **dataset** is the unit you define once — its schema, how data reaches it, h
 is transformed, where it lands — and then operate. Everything else in Obsrv exists
 to serve that one idea.
 
-**Never seen it?** The [product walkthrough](/guides/product-walkthrough/) takes one
-dataset from a Kafka topic to live, monitored data in under two minutes.
+**Watch the demo** — the [product walkthrough](/guides/product-walkthrough/) takes one
+dataset from a Kafka topic to live, monitored data. 1 min 50 s, no narration, every
+step captioned.
 
 ## Start here
 
@@ -46,35 +47,33 @@ the [API reference](/guides/api-specification/) or the [release notes](/release-
 
 ## What Obsrv does
 
-Obsrv covers the whole chain rather than one stage of it. Everything below ships
-today — see [all capabilities](/core-concepts/key-capabilities/) for what is planned.
+Obsrv covers the whole chain rather than one stage of it. See
+[high level architecture](/core-concepts/high-level-architecture/) for how the pieces
+fit together, or [all capabilities](/core-concepts/key-capabilities/) for the full
+list including what is planned. Everything below ships today.
 
 <CardGrid columns={4} cards={[
   {
     title: "Ingest",
     description: "Connector framework and library, auto-schema detection, schema evolution, CSV and JSON",
-    href: "/core-concepts/connectors/",
     gradient: "linear-gradient(135deg, #6366f1, #06b6d4)",
     icon: "plug"
   },
   {
     title: "Process",
     description: "Validation, deduplication, denormalisation, masking and encryption, JSONata and SQL transforms",
-    href: "/core-concepts/key-capabilities/",
     gradient: "linear-gradient(135deg, #f97316, #ec4899)",
     icon: "cpu"
   },
   {
     title: "Store",
     description: "Lakehouse and data lake, optional real-time OLAP, retention and archival policies",
-    href: "/guides/installation/configure/lakehouse-store/",
     gradient: "linear-gradient(135deg, #14b8a6, #22c55e)",
     icon: "warehouse"
   },
   {
     title: "Query",
     description: "SQL, JSON and Spark interfaces, aggregate tables, geo-spatial queries, query access control",
-    href: "/data/query-data-out/",
     gradient: "linear-gradient(135deg, #0ea5e9, #6366f1)",
     icon: "search"
   }
@@ -89,11 +88,12 @@ lands, and that is the gap Obsrv exists to close. One-click install, built-in
 [backup and restore](/operations/data-backup-and-restoration/) come with the platform
 rather than being assembled afterwards.
 
-## Proven at scale
+## About Obsrv
 
-Obsrv was incubated within the open-source initiative [Sunbird](https://sunbird.org/)
-in 2016. On **DIKSHA**, India's national platform for schools and teachers, it has
-handled **2 billion events per day** at peak, runs at around 500 million per day on
-average, and has had no downtime in the past two years.
+Obsrv was conceived and incubated within the open-source initiative [Sunbird](https://sunbird.org/) in 2016. Obsrv is built to operate with highest levels of reliability with bare minimum operations effort at scale.
+
+One of the early and significant applications of Obsrv is within **DIKSHA**, the national platform for schools and teachers in India. In the DIKSHA environment, Obsrv handled data volumes ranging from a few million events per day to **2 billion events per day** at peak. The current average volume is 500 million events per day and the system has not experienced any downtime in the past 2 years.
+
+This microsite provides a comprehensive overview and guides to understand and use Obsrv for various data use cases.
 
 [Read the case studies](/explore/case-studies/) · [See the benchmarks](/explore/performance-benchmarks/) · [How Obsrv works](/core-concepts/)

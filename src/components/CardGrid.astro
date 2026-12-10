@@ -11,7 +11,9 @@ type IconKey =
 interface Card {
   title: string;
   description: string;
-  href: string;
+  /** Omit to render a plain, non-interactive card — for a row that describes
+   *  something rather than offering somewhere to go. */
+  href?: string;
   gradient?: string;   // CSS gradient string (optional — auto-assigned if omitted)
   icon?: IconKey;      // icon key for the SVG
   image?: string;      // fallback: photo URL
@@ -93,8 +95,13 @@ const ICONS: Record<IconKey, string> = {
 ---
 
 <div class="gradient-grid" data-columns={columns}>
-  {cards.map((card, i) => (
-    <a href={withBase(card.href)} class="gradient-card">
+  {cards.map((card, i) => {
+    const Tag = card.href ? 'a' : 'div';
+    return (
+    <Tag
+      href={card.href ? withBase(card.href) : undefined}
+      class:list={['gradient-card', { 'gradient-card--static': !card.href }]}
+    >
       <div
         class="gradient-card__visual"
         style={card.gradient
@@ -143,8 +150,9 @@ const ICONS: Record<IconKey, string> = {
         <p class="gradient-card__title">{card.title}</p>
         <p class="gradient-card__desc">{card.description}</p>
       </div>
-    </a>
-  ))}
+    </Tag>
+    );
+  })}
 </div>
 
 <style>
@@ -153,6 +161,19 @@ const ICONS: Record<IconKey, string> = {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
     margin-block: 1.5rem 2rem;
+  }
+
+  /* Starlight's markdown spacing adds a top margin between adjacent siblings
+     and exempts <a>. Cards used to always be anchors, so the rule never bit;
+     static cards are <div>, which put a 1rem margin on every card after the
+     first and knocked the row out of alignment. Grid gap owns the spacing
+     here, so clear it. */
+  .gradient-grid > :global(*) {
+    margin-top: 0;
+  }
+
+  .gradient-card--static {
+    cursor: default;
   }
 
   .gradient-grid[data-columns='4'] {
@@ -195,7 +216,7 @@ const ICONS: Record<IconKey, string> = {
       border-color 0.18s ease, background-color 0.18s ease;
   }
 
-  .gradient-card:hover {
+  .gradient-card:not(.gradient-card--static):hover {
     transform: translateY(-3px);
     background-color: var(--obsrv-card-bg-hover);
     border-color: var(--obsrv-card-border-hover);
