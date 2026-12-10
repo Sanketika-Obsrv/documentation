@@ -11,7 +11,7 @@ The **Data Out API** runs a SQL query against Obsrv's realtime store (Druid) and
 
 You write the query using **placeholder table names** (`table1`, `table2`, ...) and map each placeholder to an actual datasource using **query parameters** on the request URL:
 
-```
+```http
 POST /v2/data/query?table1=<value>&table2=<value>...
 ```
 
@@ -22,7 +22,7 @@ POST /v2/data/query?table1=<value>&table2=<value>...
 
 The examples below hit `localhost:3000` with no auth header — fine for local/unsecured setups. On a secured deployment with **RBAC enabled**, the API requires a bearer token:
 
-```
+```http
 Authorization: Bearer <user_access_token>
 ```
 
@@ -72,7 +72,7 @@ Each parameter value is the datasource **alias** (the dataset alias, or a tables
 
 > **Alias vs datasource_ref — how to tell them apart.** The **alias** is the stable, human-facing name returned by the read APIs (e.g. `<dataset>_druid`, or `<dataset>_druid_master` for a master dataset). The **datasource_ref** is the physical Druid datasource name, which may carry a date suffix (e.g. `<dataset>_druid-20260715`). In the default mode you pass the alias; with `alias=false` you pass the exact `datasource_ref`. Always take both values from the read APIs rather than constructing them by hand — the suffix scheme is an internal detail.
 
-```
+```http
 POST /v2/data/query?table1=<dataset-or-tables[rollups]-alias>
 ```
 
@@ -89,7 +89,7 @@ This is the recommended mode. Aliases are stable, human-friendly names and keep 
 
 Each parameter value must be the exact **datasource_ref** of the datasource you want — the primary datasource's ref, or a specific tables[rollups] datasource's ref (both are returned by the read APIs above).
 
-```
+```http
 POST /v2/data/query?alias=false&table1=<primary-or-tables[rollups]-datasource_ref>
 ```
 

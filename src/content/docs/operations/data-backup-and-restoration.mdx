@@ -312,7 +312,7 @@ python /tmp/druid-migrate.py
 
 You should see logs like:
 
-```
+```text
 loadSpec before: {"type":"s3_zip","bucket":"old-bucket"...}
 loadSpec after: {"type":"s3_zip","bucket":"new-bucket"...}
 ```
@@ -348,7 +348,7 @@ print(json.loads(row[8].tobytes()))
 
 Expected Output:
 
-```
+```python
 'loadSpec': {'bucket': 'new-bucket-name', ...}
 ```
 

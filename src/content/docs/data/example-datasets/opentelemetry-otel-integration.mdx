@@ -293,7 +293,7 @@ Topics are constructed as `{system_env}.{topic_suffix}`. With defaults:
 
 For a `dev` environment with custom topic names:
 
-```
+```text
 dev.ingest       ← set system_env=dev, ingest_topic=ingest
 dev.otelingest   ← set system_env=dev, otelingest_topic=otelingest
 ```
@@ -304,7 +304,7 @@ dev.otelingest   ← set system_env=dev, otelingest_topic=otelingest
 
 **Endpoint:**
 
-```
+```http
 POST http://localhost:3000/network-observability/v1/in/<dataset-id>
 Content-Type: application/json
 ```

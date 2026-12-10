@@ -158,7 +158,18 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/Sunbird-Obsrv' },
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/Q5mvw2mGC8' },
       ],
-      lastUpdated: false,
+      // Shares of these docs previewed as a blank card before this.
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://docs.obsrv.ai/og-image.png' } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://docs.obsrv.ai/og-image.png' } },
+      ],
+      // Both come from git history, so they cost nothing to maintain.
+      lastUpdated: true,
+      editLink: {
+        baseUrl: 'https://github.com/Sanketika-Obsrv/documentation/edit/main/',
+      },
       pagination: true,
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       customCss: ['./src/styles/custom.css'],

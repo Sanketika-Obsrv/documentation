@@ -67,7 +67,7 @@ For example, inserting between **denormalizer and transformer**:
 
 1. Override the downstream job's in topic in its configuration:
 
-```hocon
+```properties
 # transformer job config
 kafka {
   input.topic = "transform_pre"   # stock value: "denorm"
