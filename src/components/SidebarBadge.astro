@@ -10,10 +10,16 @@ const { badge } = Astro.props;
 const key = badge.text.trim().toLowerCase();
 const icon = BADGE_ICONS[key];
 const isPro = key === 'pro feature';
+/* "Latest" used to render as a bare sparkle with no text — a glyph you had to
+   hover to decode, and it appeared twice in Releases because the page title
+   also said "[latest]". A short text pill says it outright. */
+const isLatest = key === 'latest';
 ---
 
 {isPro ? (
   <span class="pro-badge" title={badge.text} aria-label={badge.text}>PRO</span>
+) : isLatest ? (
+  <span class="latest-badge">Latest</span>
 ) : icon ? (
   <span class="badge-icon" role="img" title={badge.text} aria-label={badge.text}>
     <svg
@@ -44,6 +50,22 @@ const isPro = key === 'pro feature';
   .badge-icon svg {
     width: 0.95em;
     height: 0.95em;
+  }
+
+  /* "Latest" → text pill in the accent, matching the PRO pill's shape. */
+  .latest-badge {
+    flex: none;
+    display: inline-block;
+    white-space: nowrap;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    color: var(--obsrv-active-text);
+    background: var(--obsrv-active-bg);
+    border: 1px solid var(--obsrv-active-border);
   }
 
   /* "Pro feature" → clean "PRO" pill in the brand premium accent. */

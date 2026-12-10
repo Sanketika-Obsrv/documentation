@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.2.2",
   "scripts": {
     "dev": "node scripts/transform-openapi.mjs && node scripts/generate-llms-txt.mjs && astro dev",
-    "build": "node scripts/transform-openapi.mjs && node scripts/generate-llms-txt.mjs && astro build",
+    "build": "node --eval \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && node scripts/transform-openapi.mjs && node scripts/generate-llms-txt.mjs && astro build",
     "preview": "astro preview",
     "migrate": "node scripts/migrate.mjs",
     "astro": "astro"

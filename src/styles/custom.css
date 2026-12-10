@@ -368,6 +368,37 @@ a[aria-current='page']:focus {
   }
 }
 
+/* starlight-openapi repeats the tag name as the page's first h2, directly
+   under the h1 that now carries the same name (see starlight-route-data.ts).
+   The description below it is worth keeping; the duplicated heading is not. */
+.sl-markdown-content > .sl-heading-wrapper.level-h2:first-child:has(> h2#overview) {
+  display: none;
+}
+
+/* Screenshots and diagrams.
+
+   The console walkthroughs carry 15-17 images each, and they rendered as raw
+   full-bleed PNGs — no border, no radius — while every other visual element on
+   the site sits in a framed card. They read as pasted in rather than part of
+   the page. A hairline and a radius is enough to make them belong; the frame
+   also gives a tall screenshot with pale empty areas a definite edge.
+
+   starlight-image-zoom wraps content images in its own element and adds a
+   button beside them, so the img is neither a direct child of the <p> nor an
+   only-child — hence the first selector. */
+.sl-markdown-content starlight-image-zoom-zoomable > img,
+.sl-markdown-content p > img:only-child,
+.sl-markdown-content > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--obsrv-sidebar-border);
+  border-radius: 10px;
+  /* White, not the card token: several diagrams are transparent PNGs with
+     dark text, which would vanish against a dark card in dark mode. */
+  background: #ffffff;
+}
+
 /* ============================================================
    Typography — headings
    ============================================================ */

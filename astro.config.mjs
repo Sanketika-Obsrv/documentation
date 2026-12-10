@@ -315,7 +315,9 @@ export default defineConfig({
           collapsed: true,
           items: [
             { label: 'Overview', slug: 'release-notes' },
-            { label: '2.2.0', collapsed: false, badge: { text: 'Latest', variant: 'tip' }, items: [{ autogenerate: { directory: 'release-notes/2.2.0' } }] },
+            // The badge belongs on the specific release, not the 2.2.x line —
+            // otherwise both the group and 2.2.1 claim to be latest.
+            { label: '2.2.0', collapsed: false, items: [{ autogenerate: { directory: 'release-notes/2.2.0' } }] },
             { label: '2.1.0', collapsed: true, items: [{ autogenerate: { directory: 'release-notes/2.1.0' } }] },
             { label: '2.0.0', slug: 'release-notes/200' },
             { label: '1.9.0', collapsed: true, items: [{ autogenerate: { directory: 'release-notes/1.9.0' } }] },

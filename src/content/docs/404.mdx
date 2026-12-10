@@ -1,0 +1,42 @@
+---
+title: "Page not found"
+description: "That URL does not exist. Here is where to pick things up again."
+editUrl: false
+tableOfContents: false
+---
+
+import CardGrid from '../../components/CardGrid.astro';
+
+The page you asked for isn't here. It may have moved, or the link may be wrong.
+
+Documentation URLs changed when the navigation was reorganised, and the old ones
+redirect — so if you followed a bookmark that landed here, the page has most
+likely been renamed rather than removed. **Search is the fastest way to find it**:
+press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd>.
+
+<CardGrid cards={[
+  {
+    title: "Try Obsrv locally",
+    description: "Run the whole stack on one machine with Docker Compose",
+    href: "/guides/installation/quickstart",
+    gradient: "linear-gradient(135deg, #f59e0b, #ef4444)",
+    icon: "rocket"
+  },
+  {
+    title: "Work with your data",
+    description: "Create a dataset, connect a source, query the events back",
+    href: "/data",
+    gradient: "linear-gradient(135deg, #8b5cf6, #3b82f6)",
+    icon: "database"
+  },
+  {
+    title: "Deploy Obsrv",
+    description: "AWS, Azure, GCP or your own data centre",
+    href: "/guides/installation",
+    gradient: "linear-gradient(135deg, #10b981, #0ea5e9)",
+    icon: "server"
+  }
+]} />
+
+Still stuck? [Start from the top](/), browse the [API reference](/guides/api-specification/),
+or ask in the [community Discord](https://discord.gg/Q5mvw2mGC8).
