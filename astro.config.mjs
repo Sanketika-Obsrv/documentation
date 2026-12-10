@@ -105,6 +105,15 @@ export default defineConfig({
     // The Explore section was dissolved into About; its index page is gone but
     // the URL was published, so send it to the section that absorbed it.
     '/explore': '/about',
+    // Three pages were removed outright. They were orphaned from the sidebar
+    // but still published, so send each to whatever now covers its subject
+    // rather than 404ing a URL someone may have bookmarked.
+    // - coming-soon listed five planned guides; three of them (scaling, alerts,
+    //   monitoring dashboards) now exist under Operations.
+    '/guides/coming-soon': '/operations',
+    // - stale GitBook-era leftovers with direct successors.
+    '/use/obsrv-20/architecture-overview': '/core-concepts/high-level-architecture',
+    '/use/release-notes': '/release-notes',
     // Roadmap pages were renamed from fiscal-year (FYxxxx-xx) to calendar-year slugs.
     '/explore/roadmap/fy2026-27': '/explore/roadmap/2026-27',
     '/explore/roadmap/fy2026-27/feature-appendix': '/explore/roadmap/2026-27/feature-appendix',
