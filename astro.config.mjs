@@ -269,7 +269,7 @@ export default defineConfig({
               collapsed: true,
               items: [
                 { label: 'Connectors Developer Guide', slug: 'guides/connectors-developer-guide' },
-                { label: 'Connector Types', slug: 'guides/connectors-developer-guide/connector-types' },
+                { label: 'SDK Assumptions', slug: 'guides/connectors-developer-guide/connector-types' },
                 { label: 'Required Files', collapsed: true, items: [{ autogenerate: { directory: 'guides/connectors-developer-guide/required-files' } }] },
                 { label: 'Obsrv Base Setup', slug: 'guides/connectors-developer-guide/obsrv-base-setup' },
                 { label: 'Dev Requirements', slug: 'guides/connectors-developer-guide/dev-requirements' },

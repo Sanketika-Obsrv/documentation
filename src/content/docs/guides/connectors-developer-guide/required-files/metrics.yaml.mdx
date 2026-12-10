@@ -1,10 +1,23 @@
 ---
 title: "metrics.yaml"
-description: "Reference for the connector metrics.yaml file."
+description: "The YAML file that declares the metrics a connector reports for monitoring."
 ---
 
 import ComingSoon from '../../../../../components/ComingSoon.astro';
 
+`metrics.yaml` declares the metrics your connector reports, for monitoring and
+reporting within Obsrv. It sits at the root of the connector's source
+distribution, alongside [`metadata.json`](/guides/connectors-developer-guide/required-files/metadatajson),
+[`ui-config.json`](/guides/connectors-developer-guide/required-files/ui-configjson) and
+[`alerts.yaml`](/guides/connectors-developer-guide/required-files/alertsyaml) — see
+[SDK Assumptions](/guides/connectors-developer-guide/connector-types) for the full layout.
+
+The values your connector emits at runtime are carried in
+[`MetricData`](/guides/connectors-developer-guide/classes/metricdata-class); this file
+is what declares them to Obsrv.
+
 <ComingSoon icon="file">
-Reference documentation for the connector <code>metrics.yaml</code> file is on its way.
+A field-by-field reference is still being written. Until it lands, the
+[reference implementations](/guides/connectors-developer-guide/reference-implementations)
+each ship a working <code>metrics.yaml</code> to copy from.
 </ComingSoon>

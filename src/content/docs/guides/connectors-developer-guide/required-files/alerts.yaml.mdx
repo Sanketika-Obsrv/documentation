@@ -1,10 +1,24 @@
 ---
 title: "alerts.yaml"
-description: "Reference for the connector alerts.yaml file."
+description: "The YAML file that declares a connector's alerts, converted into Prometheus expressions."
 ---
 
 import ComingSoon from '../../../../../components/ComingSoon.astro';
 
+`alerts.yaml` holds your connector's alert configuration. Obsrv converts each
+entry into a Prometheus expression and creates the corresponding alert. It sits
+at the root of the connector's source distribution, alongside
+[`metadata.json`](/guides/connectors-developer-guide/required-files/metadatajson),
+[`ui-config.json`](/guides/connectors-developer-guide/required-files/ui-configjson) and
+[`metrics.yaml`](/guides/connectors-developer-guide/required-files/metricsyaml) — see
+[SDK Assumptions](/guides/connectors-developer-guide/connector-types) for the full layout.
+
+Alerts declared here surface in the console the same way the built-in ones do;
+[Alerts and Notifications](/operations/alerts-and-notifications/) covers how they are
+routed once raised.
+
 <ComingSoon icon="file">
-Reference documentation for the connector <code>alerts.yaml</code> file is on its way.
+A field-by-field reference is still being written. Until it lands, the
+[reference implementations](/guides/connectors-developer-guide/reference-implementations)
+each ship a working <code>alerts.yaml</code> to copy from.
 </ComingSoon>
