@@ -1,6 +1,8 @@
 ---
 title: "Quickstart"
 description: "Run the full Obsrv stack on a single machine with Docker Compose — create a dataset, ingest events, and query them back, without Kubernetes."
+sidebar:
+  order: 1
 ---
 
 ## Introduction
@@ -210,6 +212,6 @@ Resume it afterwards, or the next ingest piles up in Kafka.
 
 ## Conclusion
 
-The Compose stack gives you the full Obsrv create → publish → ingest → query path on one machine, with the same configuration values as the Helm charts. Once it is up and `sample-dataset.sh` passes, the console workflows documented elsewhere — [Create a Dataset](/how-tos/create-a-dataset/) and [Query Data with the Data Out API](/how-tos/query-data-out/) — work locally exactly as they do on a cluster.
+The Compose stack gives you the full Obsrv create → publish → ingest → query path on one machine, with the same configuration values as the Helm charts. Once it is up and `sample-dataset.sh` passes, the console workflows documented elsewhere — [Create a Dataset](/data/create-a-dataset/) and [Query Data with the Data Out API](/data/query-data-out/) — work locally exactly as they do on a cluster.
 
 For deeper detail — profile-by-profile memory figures, how each component maps back to its Helm chart, the benchmark harness, and a fuller list of failure modes — see the [`local-compose` README](https://github.com/Sanketika-Obsrv/obsrv-automation/blob/main/local-compose/README.md).

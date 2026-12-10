@@ -1,40 +1,202 @@
 ---
+/**
+ * Computes the menu model; SidebarSections renders it.
+ *
+ * Exactly one section is expanded — the one holding the current page — and it
+ * expands in place, under its own row. See SidebarSections for why.
+ */
 import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
-import SidebarSublist from './SidebarSublist.astro';
+import SidebarSections from './SidebarSections.astro';
 
-const { sidebar } = Astro.locals.starlightRoute;
+interface SidebarLink {
+  type: 'link';
+  label: string;
+  href: string;
+  isCurrent: boolean;
+  badge: { text: string; variant: string; class?: string } | undefined;
+  attrs: Record<string, string | number | boolean | undefined>;
+}
+interface SidebarGroup {
+  type: 'group';
+  label: string;
+  entries: SidebarEntry[];
+  collapsed: boolean;
+  badge: { text: string; variant: string; class?: string } | undefined;
+}
+type SidebarEntry = SidebarLink | SidebarGroup;
+
+const { sidebar } = Astro.locals.starlightRoute as { sidebar: SidebarEntry[] };
+
+function hasCurrent(entry: SidebarEntry): boolean {
+  return entry.type === 'link' ? entry.isCurrent : entry.entries.some(hasCurrent);
+}
+
+/** The section's own destination — its overview page, else its first page. */
+function firstHref(entry: SidebarEntry): string | undefined {
+  if (entry.type === 'link') return entry.href;
+  for (const child of entry.entries) {
+    const href = firstHref(child);
+    if (href) return href;
+  }
+  return undefined;
+}
+
+const path = Astro.url.pathname.replace(/\/+$/, '');
+
+const sections = sidebar.map((entry) => {
+  const href = firstHref(entry);
+  const entries = entry.type === 'group' ? entry.entries : [];
+  /* A section's row already links to its overview page, so repeating that page
+     as the first entry underneath is a second link to the same destination one
+     line apart ("Start Here" then "Welcome to Obsrv"; "Operations" then
+     "Overview"). Drop it: the row answers "which section, and take me to its
+     front page", the sub-tree lists only what's inside. On a section's own
+     overview page nothing in the sub-tree is marked current, which is right —
+     you are at the root. */
+  const first = entries[0];
+  const body =
+    first?.type === 'link' && first.href === href ? entries.slice(1) : entries;
+  return {
+    label: entry.label,
+    href,
+    badge: entry.badge,
+    isActive: hasCurrent(entry),
+    isCurrentPage: !!href && href.replace(/\/+$/, '') === path,
+    entries: body,
+  };
+});
+
+/* API operation pages are plugin-injected routes that aren't sidebar entries,
+   so no section reports itself active on them. Fall back to the section whose
+   own href is the longest prefix of the current path, which resolves those
+   pages to "API Reference" without a special case. */
+let active = sections.find((s) => s.isActive);
+if (!active) {
+  active = sections
+    .filter((s) => s.href && path.startsWith(s.href.replace(/\/+$/, '')))
+    .sort((a, b) => (b.href?.length ?? 0) - (a.href?.length ?? 0))[0];
+}
+
+/* Sections are clustered under four non-clickable headings. The clusters are
+   the reader's three questions — understand it, run it, build on it — plus the
+   project material people look up rather than work through.
+
+   Deliberately labels, not collapsible sections. Making Understand/Run/Build
+   the expandable unit would push every real section down a level ("Run >
+   Operations > Troubleshoot > page"), and expanding Run — roughly 45 pages —
+   would bury everything after it, which is the fault the in-place expansion
+   was built to remove. Headings give the same mental model at zero depth. */
+const CLUSTERS = [
+  { title: 'Understand', labels: ['Start Here', 'How Obsrv Works'] },
+  { title: 'Run', labels: ['Install & Deploy', 'Working with Data', 'Operations'] },
+  { title: 'Build', labels: ['Extend Obsrv', 'API Reference'] },
+  { title: 'Project', labels: ['Releases', 'About'] },
+];
+
+/* Sections keep their configured order; each one is tagged with the heading it
+   sits under, and SidebarSections prints a heading when the tag changes. Any
+   section missing from CLUSTERS simply renders with no heading rather than
+   disappearing. */
+const clusterOf = new Map<string, string>();
+for (const cluster of CLUSTERS) {
+  for (const label of cluster.labels) clusterOf.set(label, cluster.title);
+}
+const grouped = sections.map((section, i) => {
+  const cluster = clusterOf.get(section.label);
+  const previous = i > 0 ? clusterOf.get(sections[i - 1].label) : undefined;
+  return { ...section, heading: cluster && cluster !== previous ? cluster : undefined };
+});
 ---
 
-{/* No SidebarPersister: each page resets to "active section only" — other
-    sections render collapsed by default but can be expanded manually. */}
-<SidebarSublist sublist={sidebar} />
+<SidebarSections sections={grouped} />
+
+<script is:inline>
+  // Inline and immediately after the menu markup, so on a cold load every
+  // change below lands during parse — before first paint. On a client-side
+  // navigation the same work runs from `astro:after-swap`, which also fires
+  // before the new page is painted.
+  (() => {
+    const STORE_KEY = 'obsrv-sidebar-groups';
+
+    /** Stable id for a group: its overview URL, else its label. Deliberately
+     *  NOT positional — Starlight's own persister keys by an index across the
+     *  whole sidebar, but only one section is rendered at a time here, so
+     *  index N means a different group depending on which section you are in. */
+    const keyOf = (details) => {
+      const link = details.querySelector(':scope > summary a.group-nav-link');
+      if (link) return link.getAttribute('href');
+      const label = details.querySelector(':scope > summary .item-label');
+      return label ? 'label:' + label.textContent.trim() : null;
+    };
+
+    function init() {
+      let saved = {};
+      try {
+        saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || '{}');
+      } catch {}
+
+      const groups = document.querySelectorAll('.section-tree details');
+
+      // 1. Restore what the reader had expanded, so navigating never rebuilds
+      //    the tree collapsed under them.
+      groups.forEach((details) => {
+        const key = keyOf(details);
+        if (key && key in saved) details.open = saved[key];
+      });
+
+      // 2. The branch holding the current page always wins over stored state,
+      //    so a deep page reached from search can never render shut.
+      try {
+        let node = document
+          .querySelector('.section-tree [aria-current="page"]')
+          ?.closest('details');
+        while (node) {
+          node.open = true;
+          node = node.parentElement?.closest('details');
+        }
+      } catch {}
+
+      // 3. Remember subsequent toggles. Guarded because this runs again after
+      //    every swap, and the elements may already be bound.
+      groups.forEach((details) => {
+        if (details.dataset.obsrvBound) return;
+        details.dataset.obsrvBound = 'true';
+        details.addEventListener('toggle', () => {
+          const key = keyOf(details);
+          if (!key) return;
+          saved[key] = details.open;
+          try {
+            sessionStorage.setItem(STORE_KEY, JSON.stringify(saved));
+          } catch {}
+        });
+      });
+
+      // 4. Clicking the page you are already on would otherwise re-navigate to
+      //    it. Scroll to the top instead.
+      document.querySelectorAll('.sections a[aria-current="page"]').forEach((link) => {
+        if (link.dataset.obsrvBound) return;
+        link.dataset.obsrvBound = 'true';
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          window.scrollTo({
+            top: 0,
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+              ? 'auto'
+              : 'smooth',
+          });
+        });
+      });
+    }
+
+    // The listener must be registered once, not once per navigation.
+    if (!window.__obsrvSidebarBound) {
+      window.__obsrvSidebarBound = true;
+      document.addEventListener('astro:after-swap', init);
+    }
+    init();
+  })();
+</script>
 
 <div class="md:sl-hidden">
   <MobileMenuFooter />
 </div>
-
-<script>
-  // API operation pages are plugin-injected routes that aren't in the sidebar,
-  // so Starlight can't mark their parent section active. PageTitle renders a
-  // "back to section" link on those pages; mirror its target onto the matching
-  // sidebar Section link so the section stays highlighted while reading an endpoint.
-  function highlightApiSection() {
-    const back = document.querySelector<HTMLAnchorElement>('a[data-api-section-back]');
-    if (!back) return;
-    const target = new URL(back.href).pathname.replace(/\/+$/, '');
-    document
-      .querySelectorAll<HTMLAnchorElement>('.sidebar-content a[href]')
-      .forEach((a) => {
-        if (new URL(a.href).pathname.replace(/\/+$/, '') === target) {
-          a.setAttribute('aria-current', 'page');
-          const details = a.closest('details');
-          // Open and highlight the parent "API Specification" section so the
-          // active section shows even though endpoints aren't sidebar entries.
-          details?.setAttribute('open', '');
-          details?.classList.add('active-section');
-        }
-      });
-  }
-  highlightApiSection();
-  document.addEventListener('astro:page-load', highlightApiSection);
-</script>

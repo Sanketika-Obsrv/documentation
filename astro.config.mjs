@@ -46,12 +46,59 @@ export default defineConfig({
   // Served at the root of the custom domain (https://docs.obsrv.ai), so no base
   // path. Root-absolute internal links/images resolve directly.
   site: 'https://docs.obsrv.ai',
-  // Scale Infrastructure was promoted from under How-Tos to a top-level section;
-  // redirect the old URLs to the new top-level namespace.
   redirects: {
-    '/how-tos/scale-infrastructure': '/scale-infrastructure',
-    '/how-tos/scale-infrastructure/autoscaling-components': '/scale-infrastructure/autoscaling-components',
-    '/how-tos/scale-infrastructure/autoscaling-volumes': '/scale-infrastructure/autoscaling-volumes',
+    // --- IA restructure: the "Guides" / "How-Tos" genre split was replaced by
+    // journey sections (Install & Deploy, Working with Data, Operations, Extend).
+    // How-Tos was the only section whose pages fanned out to several new homes,
+    // so these are the only content URLs that moved.
+    '/how-tos': '/operations',
+    '/guides': '/guides/installation',
+    // How-Tos -> Working with Data
+    '/how-tos/create-a-dataset': '/data/create-a-dataset',
+    '/how-tos/register-a-connector': '/data/register-a-connector',
+    '/how-tos/query-data-out': '/data/query-data-out',
+    '/guides/management-console-guide': '/data/management-console-guide',
+    '/guides/example-datasets': '/data/example-datasets',
+    '/guides/example-datasets/1mg-drug-data': '/data/example-datasets/1mg-drug-data',
+    '/guides/example-datasets/opentelemetry-otel-integration': '/data/example-datasets/opentelemetry-otel-integration',
+    // How-Tos -> Install & Deploy (these are Helm / broker-level tasks)
+    '/how-tos/configure-lakehouse-store': '/guides/installation/configure/lakehouse-store',
+    '/how-tos/managed-kafka-integration': '/guides/installation/configure/managed-kafka',
+    '/how-tos/sanity-checklist': '/guides/installation/sanity-checklist',
+    // How-Tos -> Operations
+    '/how-tos/data-backup-and-restoration': '/operations/data-backup-and-restoration',
+    '/how-tos/aws-acm-ssl-configuration': '/guides/installation/aws-installation-guide/acm-ssl-configuration',
+    '/how-tos/troubleshoot': '/operations/troubleshoot',
+    '/how-tos/troubleshoot/obsrv-error-codes-and-resolution': '/operations/troubleshoot/obsrv-error-codes-and-resolution',
+    '/how-tos/troubleshoot/obsrv-troubleshooting-guide': '/operations/troubleshoot/obsrv-troubleshooting-guide',
+    '/how-tos/alerts-and-notifications': '/operations/alerts-and-notifications',
+    '/how-tos/alerts-and-notifications/alerts-modification': '/operations/alerts-and-notifications/alerts-modification',
+    '/how-tos/alerts-and-notifications/alerts-and-recommended-actions': '/operations/alerts-and-notifications/alerts-and-recommended-actions',
+    '/how-tos/alerts-and-notifications/alerts-and-recommended-actions/infra-alerts': '/operations/alerts-and-notifications/alerts-and-recommended-actions/infra-alerts',
+    '/how-tos/alerts-and-notifications/alerts-and-recommended-actions/ingestion-alerts': '/operations/alerts-and-notifications/alerts-and-recommended-actions/ingestion-alerts',
+    '/how-tos/alerts-and-notifications/alerts-and-recommended-actions/processing-alerts': '/operations/alerts-and-notifications/alerts-and-recommended-actions/processing-alerts',
+    '/how-tos/alerts-and-notifications/alerts-and-recommended-actions/querying-alerts': '/operations/alerts-and-notifications/alerts-and-recommended-actions/querying-alerts',
+    '/how-tos/alerts-and-notifications/alerts-and-recommended-actions/storage-alerts': '/operations/alerts-and-notifications/alerts-and-recommended-actions/storage-alerts',
+    '/how-tos/alerts-and-notifications/notifications': '/operations/alerts-and-notifications/notifications',
+    '/how-tos/alerts-and-notifications/notifications/alerts-notification-setup': '/operations/alerts-and-notifications/notifications/alerts-notification-setup',
+    '/how-tos/alerts-and-notifications/notifications/notification-template-setup': '/operations/alerts-and-notifications/notifications/notification-template-setup',
+    '/how-tos/alerts-and-notifications/notifications/sample-notification-templates': '/operations/alerts-and-notifications/notifications/sample-notification-templates',
+    '/how-tos/migration-guide/migration-plan-obsrv-ga-to-obsrv-1-0': '/operations/migration-guide/migration-plan-obsrv-ga-to-obsrv-1-0',
+    '/how-tos/migration-guide/migration-guide-obsrv-1x-to-obsrv-2x': '/operations/migration-guide/migration-guide-obsrv-1x-to-obsrv-2x',
+    // Scale Infrastructure: top-level -> nested under Operations. The first hop
+    // (/how-tos/scale-infrastructure -> /scale-infrastructure) is kept as a
+    // direct redirect to the final URL so the old links still resolve in one go.
+    '/scale-infrastructure': '/operations/scale-infrastructure',
+    '/scale-infrastructure/autoscaling-components': '/operations/scale-infrastructure/autoscaling-components',
+    '/scale-infrastructure/autoscaling-volumes': '/operations/scale-infrastructure/autoscaling-volumes',
+    '/how-tos/scale-infrastructure': '/operations/scale-infrastructure',
+    '/how-tos/scale-infrastructure/autoscaling-components': '/operations/scale-infrastructure/autoscaling-components',
+    '/how-tos/scale-infrastructure/autoscaling-volumes': '/operations/scale-infrastructure/autoscaling-volumes',
+    // How-Tos -> Extend Obsrv
+    '/how-tos/custom-code-injection': '/extend/custom-code-injection',
+    // The Developer Guide is contributor onboarding ("fork, clone, build"), not
+    // extension work, so it moved next to Community under About.
+    '/guides/developer-guide': '/about/contributing',
     '/how-tos/quickstart': '/guides/installation/quickstart',
     // Roadmap pages were renamed from fiscal-year (FYxxxx-xx) to calendar-year slugs.
     '/explore/roadmap/fy2026-27': '/explore/roadmap/2026-27',
@@ -113,6 +160,9 @@ export default defineConfig({
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       customCss: ['./src/styles/custom.css'],
       components: {
+        // Adds <ClientRouter /> so sidebar navigation swaps content in place
+        // instead of reloading the document. See src/components/Head.astro.
+        Head: './src/components/Head.astro',
         PageFrame: './src/components/PageFrame.astro',
         SiteTitle: './src/components/SiteTitle.astro',
         Sidebar: './src/components/Sidebar.astro',
@@ -120,116 +170,136 @@ export default defineConfig({
         TableOfContents: './src/components/TableOfContents.astro',
       },
       sidebar: [
+        // Organised by reader journey, not by document genre. Each section maps
+        // to one job: evaluate -> install -> use -> operate -> extend. Ordering
+        // inside a section comes from each page's `sidebar.order` frontmatter,
+        // so adding a file is enough to put it in the sidebar — nothing here
+        // needs editing. See DOCS-IA-PLAN.md.
         {
-          label: 'Welcome to Obsrv',
-          collapsed: true,
+          label: 'Start Here',
+          // The only section expanded on first load: Obsrv is self-hosted, so
+          // the reader can do nothing until they have an instance, and these
+          // four links are the shortest path to one.
+          collapsed: false,
           items: [
             { label: 'Welcome to Obsrv', slug: '' },
-            { label: 'The Value of Data', slug: 'introduction/the-value-of-data' },
-            { label: 'Data Value Chain', slug: 'introduction/data-value-chain' },
-            { label: 'Challenges', slug: 'introduction/challenges' },
-            { label: 'The Solution: Obsrv', slug: 'introduction/the-solution-obsrv' },
+            { label: 'Product Walkthrough', slug: 'guides/product-walkthrough' },
+            { label: 'Quickstart', slug: 'guides/installation/quickstart' },
+            {
+              label: 'Why Obsrv',
+              collapsed: true,
+              items: [{ autogenerate: { directory: 'introduction' } }],
+            },
           ],
         },
+        // NOTE on the pattern below: Starlight labels an autogenerated group
+        // with the raw directory name ("alerts-and-recommended-actions"), and
+        // sorts groups independently of their sibling pages' `order`. So any
+        // section containing subdirectories hand-lists the *group wrappers*
+        // (label + position) and autogenerates the leaves inside them. Adding a
+        // page to an existing group still needs no config change.
         {
-          label: 'Core Concepts',
+          label: 'How Obsrv Works',
           collapsed: true,
           items: [{ autogenerate: { directory: 'core-concepts' } }],
         },
         {
-          label: 'Explore',
+          label: 'Install & Deploy',
           collapsed: true,
           items: [
-            { label: 'Explore', slug: 'explore' },
-            {
-              label: 'Roadmap',
-              collapsed: true,
-              items: [
-                {
-                  label: '2026–27',
-                  collapsed: true,
-                  items: [
-                    { label: '2026–27', slug: 'explore/roadmap/2026-27' },
-                    { label: 'Feature Appendix', slug: 'explore/roadmap/2026-27/feature-appendix' },
-                  ],
-                },
-                { label: '2025–26', slug: 'explore/roadmap/2025-26' },
-                { label: '2024–25', slug: 'explore/roadmap/2024-25' },
-              ],
-            },
-            {
-              label: 'Case Studies',
-              collapsed: true,
-              items: [
-                { label: 'Agri Climate Advisory', slug: 'explore/case-studies/agri-climate-advisory' },
-                { label: 'Learning Analytics at Population Scale', slug: 'explore/case-studies/learning-analytics-at-population-scale' },
-                { label: 'IOT Observations Infra', slug: 'explore/case-studies/iot-observations-infra' },
-              ],
-            },
-            { label: 'Performance Benchmarks', slug: 'explore/performance-benchmarks' },
+            { label: 'Overview', slug: 'guides/installation' },
+            { label: 'Quickstart', slug: 'guides/installation/quickstart' },
+            { label: 'AWS', collapsed: true, items: [{ autogenerate: { directory: 'guides/installation/aws-installation-guide' } }] },
+            { label: 'Azure', collapsed: true, items: [{ autogenerate: { directory: 'guides/installation/azure-installation-guide' } }] },
+            { label: 'GCP', slug: 'guides/installation/gcp-installation-guide' },
+            { label: 'Data Center', slug: 'guides/installation/data-center-installation-guide' },
+            // Not deployment targets: these two enable/swap a backing component
+            // (Hudi storage, external Kafka) and are Helm-time decisions, so they
+            // sit in their own group rather than beside AWS/Azure/GCP.
+            { label: 'Configure Components', collapsed: true, items: [{ autogenerate: { directory: 'guides/installation/configure' } }] },
+            { label: 'Sanity Checklist', slug: 'guides/installation/sanity-checklist' },
           ],
         },
         {
-          label: 'Guides',
+          label: 'Working with Data',
           collapsed: true,
           items: [
-            { label: 'Guides', slug: 'guides' },
-            { label: 'Product Walkthrough', slug: 'guides/product-walkthrough' },
-            {
-              label: 'Installation Guide',
-              collapsed: true,
-              items: [
-                { label: 'Quickstart', slug: 'guides/installation/quickstart' },
-                {
-                  label: 'AWS Installation Guide',
-                  collapsed: true,
-                  items: [
-                    { label: 'AWS Installation Guide', slug: 'guides/installation/aws-installation-guide' },
-                    { label: 'AWS IAM Policy', slug: 'guides/installation/aws-installation-guide/aws-iam-policy' },
-                    { label: 'AWS Cloud Networking Architecture', slug: 'guides/installation/aws-installation-guide/aws-cloud-networking-architecture' },
-                    { label: 'AWS Installation – Helm Charts', slug: 'guides/installation/aws-installation-guide/aws-installation-helm-charts' },
-                  ],
-                },
-                {
-                  label: 'Azure',
-                  collapsed: true,
-                  items: [
-                    { label: 'Azure', slug: 'guides/installation/azure-installation-guide' },
-                    { label: 'Azure Installation – Helm Charts', slug: 'guides/installation/azure-installation-guide/azure-installation-helm-charts' },
-                  ],
-                },
-                { label: 'GCP', slug: 'guides/installation/gcp-installation-guide' },
-                { label: 'Data Center', slug: 'guides/installation/data-center-installation-guide' },
-              ],
-            },
-            // API reference: list only the sections (not every endpoint). Each
-            // links to its starlight-openapi "Overview" (tag) page, which lists
-            // that section's endpoints. Slugs are github-slugger forms of the
-            // section names set in scripts/transform-openapi.mjs.
-            {
-              label: 'API Specification',
-              collapsed: true,
-              items: [
-                { label: 'Overview', link: '/guides/api-specification/' },
-                { label: 'Dataset Management', link: '/guides/api-specification/operations/tags/dataset-management/' },
-                { label: 'Connectors', link: '/guides/api-specification/operations/tags/connectors/' },
-                { label: 'Data In & Out', link: '/guides/api-specification/operations/tags/data-in--out/' },
-                { label: 'Alerts & Notifications', link: '/guides/api-specification/operations/tags/alerts--notifications/' },
-                { label: 'Other APIs', link: '/guides/api-specification/operations/tags/other-apis/' },
-              ],
-            },
-            { label: 'Dataset Management Console', slug: 'guides/management-console-guide' },
-            { label: 'Developer Guide', slug: 'guides/developer-guide' },
-            { label: 'Example Datasets', collapsed: true, items: [{ autogenerate: { directory: 'guides/example-datasets' } }] },
-            { label: 'Connectors Developer Guide', collapsed: true, items: [{ autogenerate: { directory: 'guides/connectors-developer-guide' } }] },
+            { label: 'Overview', slug: 'data' },
+            { label: 'Management Console', slug: 'data/management-console-guide' },
+            { label: 'Create a Dataset', slug: 'data/create-a-dataset' },
+            { label: 'Register a Connector', slug: 'data/register-a-connector' },
+            { label: 'Example Datasets', collapsed: true, items: [{ autogenerate: { directory: 'data/example-datasets' } }] },
+            { label: 'Query Data with the Data Out API', slug: 'data/query-data-out' },
           ],
         },
-        { label: 'Community', slug: 'community' },
+        {
+          label: 'Operations',
+          collapsed: true,
+          items: [
+            { label: 'Overview', slug: 'operations' },
+            {
+              label: 'Alerts & Notifications',
+              collapsed: true,
+              items: [
+                { label: 'Alerts & Notifications', slug: 'operations/alerts-and-notifications' },
+                { label: 'Alerts and Recommended Actions', collapsed: true, items: [{ autogenerate: { directory: 'operations/alerts-and-notifications/alerts-and-recommended-actions' } }] },
+                { label: 'Notifications', collapsed: true, items: [{ autogenerate: { directory: 'operations/alerts-and-notifications/notifications' } }] },
+                { label: 'Alerts Modification', slug: 'operations/alerts-and-notifications/alerts-modification' },
+              ],
+            },
+            { label: 'Troubleshoot', collapsed: true, items: [{ autogenerate: { directory: 'operations/troubleshoot' } }] },
+            { label: 'Backup & Restoration', slug: 'operations/data-backup-and-restoration' },
+            { label: 'Scale Infrastructure', collapsed: true, badge: { text: 'Pro Feature', variant: 'tip' }, items: [{ autogenerate: { directory: 'operations/scale-infrastructure' } }] },
+            { label: 'Migration Guides', collapsed: true, items: [{ autogenerate: { directory: 'operations/migration-guide' } }] },
+          ],
+        },
+        {
+          label: 'Extend Obsrv',
+          collapsed: true,
+          items: [
+            { label: 'Overview', slug: 'extend' },
+            { label: 'Custom Processing Logic', slug: 'extend/custom-code-injection' },
+            {
+              // Left under /guides/ deliberately: this subtree already maps 1:1
+              // onto the section, so moving it would break 16 URLs for nothing.
+              label: 'Connectors Developer Guide',
+              collapsed: true,
+              items: [
+                { label: 'Connectors Developer Guide', slug: 'guides/connectors-developer-guide' },
+                { label: 'Connector Types', slug: 'guides/connectors-developer-guide/connector-types' },
+                { label: 'Required Files', collapsed: true, items: [{ autogenerate: { directory: 'guides/connectors-developer-guide/required-files' } }] },
+                { label: 'Obsrv Base Setup', slug: 'guides/connectors-developer-guide/obsrv-base-setup' },
+                { label: 'Dev Requirements', slug: 'guides/connectors-developer-guide/dev-requirements' },
+                { label: 'Interfaces', collapsed: true, items: [{ autogenerate: { directory: 'guides/connectors-developer-guide/interfaces' } }] },
+                { label: 'Classes', collapsed: true, items: [{ autogenerate: { directory: 'guides/connectors-developer-guide/classes' } }] },
+                { label: 'Verifying', slug: 'guides/connectors-developer-guide/verifying' },
+                { label: 'Packaging', slug: 'guides/connectors-developer-guide/packaging' },
+                { label: 'Reference Implementations', slug: 'guides/connectors-developer-guide/reference-implementations' },
+              ],
+            },
+          ],
+        },
+        // API reference: list only the sections (not every endpoint). Each
+        // links to its starlight-openapi "Overview" (tag) page, which lists
+        // that section's endpoints. Slugs are github-slugger forms of the
+        // section names set in scripts/transform-openapi.mjs.
+        {
+          label: 'API Reference',
+          collapsed: true,
+          items: [
+            { label: 'Overview', link: '/guides/api-specification/' },
+            { label: 'Dataset Management', link: '/guides/api-specification/operations/tags/dataset-management/' },
+            { label: 'Connectors', link: '/guides/api-specification/operations/tags/connectors/' },
+            { label: 'Data In & Out', link: '/guides/api-specification/operations/tags/data-in--out/' },
+            { label: 'Alerts & Notifications', link: '/guides/api-specification/operations/tags/alerts--notifications/' },
+            { label: 'Other APIs', link: '/guides/api-specification/operations/tags/other-apis/' },
+          ],
+        },
         {
           label: 'Releases',
           collapsed: true,
           items: [
-            { label: 'Releases', slug: 'release-notes' },
+            { label: 'Overview', slug: 'release-notes' },
             { label: '2.2.0', collapsed: false, badge: { text: 'Latest', variant: 'tip' }, items: [{ autogenerate: { directory: 'release-notes/2.2.0' } }] },
             { label: '2.1.0', collapsed: true, items: [{ autogenerate: { directory: 'release-notes/2.1.0' } }] },
             { label: '2.0.0', slug: 'release-notes/200' },
@@ -247,56 +317,38 @@ export default defineConfig({
           ],
         },
         {
-          label: 'How-Tos',
+          label: 'About',
           collapsed: true,
           items: [
-            { label: 'How-Tos', slug: 'how-tos' },
-            { label: 'Data Backup and Restoration', slug: 'how-tos/data-backup-and-restoration' },
-            { label: 'Create a Dataset', slug: 'how-tos/create-a-dataset' },
-            { label: 'Register a Connector', slug: 'how-tos/register-a-connector' },
-            { label: 'Extending Obsrv with Custom Processing Logic', slug: 'how-tos/custom-code-injection' },
+            { label: 'About', slug: 'about' },
             {
-              label: 'Troubleshoot',
-              collapsed: true,
-              items: [{ autogenerate: { directory: 'how-tos/troubleshoot' } }],
-            },
-            {
-              label: 'Alerts and Notifications',
+              label: 'Roadmap',
               collapsed: true,
               items: [
-                { label: 'Alerts and Notifications', link: '/how-tos/alerts-and-notifications/' },
                 {
-                  label: 'Alerts and Recommended Actions',
+                  label: '2026–27',
                   collapsed: true,
-                  items: [{ autogenerate: { directory: 'how-tos/alerts-and-notifications/alerts-and-recommended-actions' } }],
+                  items: [
+                    { label: '2026–27', slug: 'explore/roadmap/2026-27' },
+                    { label: 'Feature Appendix', slug: 'explore/roadmap/2026-27/feature-appendix' },
+                  ],
                 },
-                {
-                  label: 'Notifications',
-                  collapsed: true,
-                  items: [{ autogenerate: { directory: 'how-tos/alerts-and-notifications/notifications' } }],
-                },
-                { label: 'Alerts Modification', link: '/how-tos/alerts-and-notifications/alerts-modification/' },
+                { label: '2025–26', slug: 'explore/roadmap/2025-26' },
+                { label: '2024–25', slug: 'explore/roadmap/2024-25' },
               ],
             },
             {
-              label: 'Migration Guide',
+              // Autogenerated: hand-listing is what hid three published case
+              // studies from the sidebar for as long as it existed.
+              label: 'Case Studies',
               collapsed: true,
-              items: [
-                { label: 'Migration Plan: Obsrv GA to Obsrv 1.0', link: '/how-tos/migration-guide/migration-plan-obsrv-ga-to-obsrv-1-0/' },
-                { label: 'Migration Guide: Obsrv 1.x to Obsrv 2.x', link: '/how-tos/migration-guide/migration-guide-obsrv-1x-to-obsrv-2x/' },
-              ],
+              items: [{ autogenerate: { directory: 'explore/case-studies' } }],
             },
-            { label: 'Integration with Managed Kafka Services', slug: 'how-tos/managed-kafka-integration' },
-            { label: 'Sanity Checklist', slug: 'how-tos/sanity-checklist' },
-            { label: 'Configure Lakehouse Store', slug: 'how-tos/configure-lakehouse-store' },
-            { label: 'Query Data with the Data Out API', slug: 'how-tos/query-data-out' },
+            { label: 'Performance Benchmarks', slug: 'explore/performance-benchmarks' },
+            { label: 'Community', slug: 'community' },
+            { label: 'Contributing', slug: 'about/contributing' },
+            { label: 'Previous Versions', slug: 'previous-versions' },
           ],
-        },
-        {
-          label: 'Scale Infrastructure',
-          collapsed: true,
-          badge: { text: 'Pro Feature', variant: 'tip' },
-          items: [{ autogenerate: { directory: 'scale-infrastructure' } }],
         },
       ],
     }),

@@ -1,0 +1,18 @@
+---
+title: "Configure Components"
+description: "Enable or swap the optional components of an Obsrv deployment — lakehouse storage and a managed Kafka service."
+sidebar:
+  order: 0
+  label: "Configure Components"
+---
+
+import CardGrid from '../../../../../components/CardGrid.astro';
+
+A default Obsrv installation runs with Druid for analytical storage and its own in-cluster Kafka.
+These pages cover the two things you can change about that — both are install-time decisions made
+with Helm, not day-to-day dataset work.
+
+<CardGrid cards={[
+  { title: "Lakehouse Store", href: "/guides/installation/configure/lakehouse-store/", description: "Enable Apache Hudi lakehouse storage, which is disabled by default", icon: "warehouse" },
+  { title: "Managed Kafka", href: "/guides/installation/configure/managed-kafka/", description: "Point Obsrv at AWS MSK, Azure Event Hubs or Confluent Cloud instead of in-cluster Kafka", icon: "boxes" },
+]} />

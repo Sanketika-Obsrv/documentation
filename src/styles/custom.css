@@ -236,6 +236,31 @@ nav.sidebar {
   }
 }
 
+/* The sidebar scrolls often now that Zone A is pinned above the tree, so the
+   default scrollbar sits in view permanently. Thin it out and drop the track:
+   a chrome-coloured gutter competes with the depth rail right beside it. */
+.sidebar-pane {
+  scrollbar-width: thin;
+  scrollbar-color: var(--obsrv-sidebar-border) transparent;
+}
+
+.sidebar-pane::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-pane::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-pane::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--obsrv-sidebar-border);
+}
+
+.sidebar-pane:hover::-webkit-scrollbar-thumb {
+  background: var(--sl-color-gray-4);
+}
+
 /* All sidebar links and summaries: 6px radius */
 .sidebar-content a,
 .sidebar-content summary {

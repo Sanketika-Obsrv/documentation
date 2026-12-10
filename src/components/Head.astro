@@ -1,0 +1,21 @@
+---
+/**
+ * Starlight's `<Head>` plus Astro's `<ClientRouter />`.
+ *
+ * Without it every sidebar click is a full document load: the browser tears
+ * down the page and paints the next one from scratch, which reads as a blink
+ * on each navigation. ClientRouter swaps the content in place and cross-fades
+ * instead.
+ *
+ * Safe here because Starlight's own interactive parts — search, theme select,
+ * mobile menu, table of contents — are custom elements, which the browser
+ * re-upgrades automatically after a swap. Our own sidebar scripts re-bind on
+ * `astro:after-swap` / `astro:page-load`; see Sidebar.astro and
+ * SidebarSublist.astro.
+ */
+import Default from '@astrojs/starlight/components/Head.astro';
+import { ClientRouter } from 'astro:transitions';
+---
+
+<Default><slot /></Default>
+<ClientRouter />
