@@ -20,9 +20,13 @@ interface Card {
 
 interface Props {
   cards: Card[];
+  /** Columns on a wide viewport. Defaults to 3; 4 suits a four-stage row such
+   *  as the ingest/process/store/query strip, which otherwise wraps 3 + 1 and
+   *  leaves an orphan card. */
+  columns?: 3 | 4;
 }
 
-const { cards } = Astro.props;
+const { cards, columns = 3 } = Astro.props;
 
 // Prepend the site base (e.g. "/documentation") to internal links and ensure a
 // trailing slash so directory-style pages resolve on static hosts (GitHub Pages).
@@ -88,7 +92,7 @@ const ICONS: Record<IconKey, string> = {
 };
 ---
 
-<div class="gradient-grid">
+<div class="gradient-grid" data-columns={columns}>
   {cards.map((card, i) => (
     <a href={withBase(card.href)} class="gradient-card">
       <div
@@ -149,6 +153,18 @@ const ICONS: Record<IconKey, string> = {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
     margin-block: 1.5rem 2rem;
+  }
+
+  .gradient-grid[data-columns='4'] {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  /* Four narrow columns stop reading as cards well before three do. */
+  @media (max-width: 72rem) {
+    .gradient-grid[data-columns='4'] {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
   @media (max-width: 60rem) {

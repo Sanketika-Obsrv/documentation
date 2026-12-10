@@ -1,6 +1,6 @@
 ---
-title: Welcome to Obsrv
-description: Obsrv is the open-source real-time data platform built to handle billions of events per day with bare minimum operations effort.
+title: Obsrv documentation
+description: Obsrv collects, processes, stores and serves data through datasets — an open-source, real-time data platform that runs at billions of events a day.
 tableOfContents:
   minHeadingLevel: 2
   maxHeadingLevel: 2
@@ -8,62 +8,92 @@ tableOfContents:
 
 import CardGrid from '../../components/CardGrid.astro';
 
-Obsrv was conceived and incubated within the open-source initiative [Sunbird](https://sunbird.org/) in 2016. Obsrv is built to operate with highest levels of reliability with bare minimum operations effort at scale.
+A **dataset** is the unit you define once — its schema, how data reaches it, how it
+is transformed, where it lands — and then operate. Everything else in Obsrv exists
+to serve that one idea.
 
-One of the early and significant applications of Obsrv is within **DIKSHA**, the national platform for schools and teachers in India. In the DIKSHA environment, Obsrv handled data volumes ranging from a few million events per day to **2 billion events per day** at peak. The current average volume is 500 million events per day and the system has not experienced any downtime in the past 2 years.
+**Never seen it?** The [product walkthrough](/guides/product-walkthrough/) takes one
+dataset from a Kafka topic to live, monitored data in under two minutes.
 
-This microsite provides a comprehensive overview and guides to understand and use Obsrv for various data use cases.
-
-**New to Obsrv?** Watch the [Product Walkthrough](/guides/product-walkthrough/) to see data go from a Kafka topic to a live, monitored dataset in under two minutes.
-
-## Getting Started
+## Start here
 
 <CardGrid cards={[
   {
-    title: "Introduction",
-    description: "Why Obsrv exists and the problems it solves",
-    href: "/introduction/the-value-of-data",
+    title: "Try Obsrv locally",
+    description: "Run the whole stack on one machine with Docker Compose — no Kubernetes. Needs 10 GB of RAM.",
+    href: "/guides/installation/quickstart",
     gradient: "linear-gradient(135deg, #f59e0b, #ef4444)",
-    icon: "book"
+    icon: "rocket"
   },
   {
-    title: "How Obsrv Works",
-    description: "Architecture, datasets, connectors, pipelines and the tech stack",
-    href: "/core-concepts",
+    title: "Work with your data",
+    description: "You already have an instance. Create a dataset, connect a source, and query the events back.",
+    href: "/data",
     gradient: "linear-gradient(135deg, #8b5cf6, #3b82f6)",
-    icon: "layers"
+    icon: "database"
   },
   {
-    title: "Case Studies",
-    description: "Real-world deployments at population scale",
-    href: "/explore/case-studies/",
-    gradient: "linear-gradient(135deg, #10b981, #0ea5e9)",
-    icon: "chart"
-  }
-]} />
-
-## Guides
-
-<CardGrid cards={[
-  {
-    title: "Installation",
-    description: "Deploy Obsrv on AWS, Azure, GCP or on-prem",
+    title: "Deploy Obsrv",
+    description: "Set up a shared environment on AWS, Azure, GCP or your own data centre.",
     href: "/guides/installation",
-    gradient: "linear-gradient(135deg, #f97316, #ec4899)",
+    gradient: "linear-gradient(135deg, #10b981, #0ea5e9)",
     icon: "server"
-  },
-  {
-    title: "API Reference",
-    description: "Dataset management, connectors and data APIs",
-    href: "/guides/api-specification/",
-    gradient: "linear-gradient(135deg, #6366f1, #06b6d4)",
-    icon: "api"
-  },
-  {
-    title: "Contributing",
-    description: "Set up your environment and contribute to Obsrv",
-    href: "/about/contributing",
-    gradient: "linear-gradient(135deg, #10b981, #3b82f6)",
-    icon: "terminal"
   }
 ]} />
+
+Already running it? Jump to [respond to an alert](/operations/alerts-and-notifications/alerts-and-recommended-actions/),
+the [API reference](/guides/api-specification/) or the [release notes](/release-notes/).
+
+## What Obsrv does
+
+Obsrv covers the whole chain rather than one stage of it. Everything below ships
+today — see [all capabilities](/core-concepts/key-capabilities/) for what is planned.
+
+<CardGrid columns={4} cards={[
+  {
+    title: "Ingest",
+    description: "Connector framework and library, auto-schema detection, schema evolution, CSV and JSON",
+    href: "/core-concepts/connectors/",
+    gradient: "linear-gradient(135deg, #6366f1, #06b6d4)",
+    icon: "plug"
+  },
+  {
+    title: "Process",
+    description: "Validation, deduplication, denormalisation, masking and encryption, JSONata and SQL transforms",
+    href: "/core-concepts/key-capabilities/",
+    gradient: "linear-gradient(135deg, #f97316, #ec4899)",
+    icon: "cpu"
+  },
+  {
+    title: "Store",
+    description: "Lakehouse and data lake, optional real-time OLAP, retention and archival policies",
+    href: "/guides/installation/configure/lakehouse-store/",
+    gradient: "linear-gradient(135deg, #14b8a6, #22c55e)",
+    icon: "warehouse"
+  },
+  {
+    title: "Query",
+    description: "SQL, JSON and Spark interfaces, aggregate tables, geo-spatial queries, query access control",
+    href: "/data/query-data-out/",
+    gradient: "linear-gradient(135deg, #0ea5e9, #6366f1)",
+    icon: "search"
+  }
+]} />
+
+## Operations are built in
+
+Stitching these stages together from separate tools is where the operational cost
+lands, and that is the gap Obsrv exists to close. One-click install, built-in
+[monitoring](/core-concepts/monitoring/),
+[alerts and notifications](/operations/alerts-and-notifications/), and
+[backup and restore](/operations/data-backup-and-restoration/) come with the platform
+rather than being assembled afterwards.
+
+## Proven at scale
+
+Obsrv was incubated within the open-source initiative [Sunbird](https://sunbird.org/)
+in 2016. On **DIKSHA**, India's national platform for schools and teachers, it has
+handled **2 billion events per day** at peak, runs at around 500 million per day on
+average, and has had no downtime in the past two years.
+
+[Read the case studies](/explore/case-studies/) · [See the benchmarks](/explore/performance-benchmarks/) · [How Obsrv works](/core-concepts/)

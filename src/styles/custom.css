@@ -751,9 +751,27 @@ a[aria-current='page']:focus {
   font-weight: 500;
 }
 
+/* Shipped vs planned was carried by colour alone — accent blue against orange —
+   which fails WCAG 1.4.1 and, with only a handful of planned items among ~30,
+   is a distinction readers stop scanning for. The label makes it survive
+   without colour, for colour-blind readers and skim-readers alike. */
 .sl-markdown-content .cap-future {
   color: var(--obsrv-orange);
   font-weight: 500;
+}
+
+.sl-markdown-content .cap-future::after {
+  content: 'Planned';
+  margin-inline-start: 0.4rem;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+  white-space: nowrap;
 }
 
 [data-theme='dark'] .sl-markdown-content .cap-future {
