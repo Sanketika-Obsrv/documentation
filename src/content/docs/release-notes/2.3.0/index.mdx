@@ -13,7 +13,13 @@ sidebar:
 
 **Release Type:** Minor
 
-**Release tag:** [`2.3.0`](https://github.com/Sanketika-Obsrv/obsrv-automation/tree/2.3.0)
+**Release tags:**
+
+| Repository | Tag |
+|---|---|
+| obsrv-automation | [`2.3.1`](https://github.com/Sanketika-Obsrv/obsrv-automation/tree/2.3.1) |
+| enterprise-automation | `2.3.0` |
+| obsrv-scripts-infy | `2.3.0` |
 
 **Focus:** Reliability fixes across dataset management, PII suggestions, connectors and data replay, a few console improvements, and security updates including the Keycloak fix for **CVE-2026-127227**.
 
@@ -86,7 +92,7 @@ ls -lh keycloak-backup.dump
 
 Check that the file is not empty. For an external or managed PostgreSQL, back up the `keycloak` database with your usual tool.
 
-**2. Check out the `2.3.0` tag** of [obsrv-automation](https://github.com/Sanketika-Obsrv/obsrv-automation/tree/2.3.0) and apply your environment values (domain, cloud settings and so on) as for any upgrade.
+**2. Check out the `2.3.1` tag** of [obsrv-automation](https://github.com/Sanketika-Obsrv/obsrv-automation/tree/2.3.1) and apply your environment values (domain, cloud settings and so on) as for any upgrade.
 
 **3. Upgrade:**
 
@@ -95,7 +101,7 @@ cd helmcharts/kitchen
 bash install.sh all
 ```
 
-**4. Enterprise installations only:** use version **2.3.0** of **enterprise-automation/obsrv-scripts-infy**, then run:
+**4. Enterprise installations only:** use the **2.3.0** tag of **enterprise-automation** (or **obsrv-scripts-infy**), then run:
 
 ```bash
 bash enterprise.sh en-migrations
