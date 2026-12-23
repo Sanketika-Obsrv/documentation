@@ -9,7 +9,7 @@ sidebar:
     variant: tip
 ---
 
-**Release Date:** 2026-12-23
+**Release Date:** 2026-12-01 (Keycloak security update added on 2026-12-23)
 
 **Release Type:** Minor
 
@@ -43,9 +43,11 @@ sidebar:
 - Connector credentials are masked in the View Dataset section.
 - Connector names with dots or underscores deploy correctly.
 - Connector files are copied to Spark reliably, with a size check.
+- Errors from connector commands are reported as errors instead of being shown as successful.
 
 **Data replay**
 
+- Healthy replay tasks are no longer marked as failed.
 - Cancelling a replay works, and the status, report and cancel actions no longer fail.
 
 **Health and querying**
