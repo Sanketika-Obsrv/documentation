@@ -28,17 +28,7 @@ CVE-2026-127227 (GHSA-rhfc-r2wr-85hh) is a critical flaw in Keycloak, rated CVSS
 | Keycloak | `sanketikahub/keycloak:2.1.12` | `dhi.io/keycloak:26.8.3-debian13` | 26.0.5 → 26.8.3 |
 | Keycloak Config CLI | `sanketikahub/keycloak-config-cli:2.1.12` | `sanketikahub/keycloak-config-cli:2.2.0` | — |
 
-No Bitnami-style Keycloak 26.8.3 image exists, so 2.1.x moves to the upstream Keycloak image and the Keycloak chart used by Obsrv 2.2.0 and later:
-
-- A `kc-build` init container builds Keycloak and the main container runs it with `start --optimized`.
-- Keycloak reads its settings from `KC_*` environment variables (database, admin user, `/auth` path, proxy headers, health), set in the `keycloak:` block of `helmcharts/global-values.yaml`. They point Keycloak at the existing `keycloak` database and secrets.
-- Keycloak runs as the image's non-root user (65532) instead of 1001.
-
-On first start, Keycloak migrates its database step by step from 26.0.5 to 26.8.3. Realms, users, clients and roles are kept, and users sign in with their existing credentials.
-
-:::note
-If you changed the `keycloak:` block in your own `global-values.yaml`, keep your changes and add the new `KC_*` settings from the `2.1.13` tag.
-:::
+Keycloak now uses the same hardened Keycloak image as Obsrv 2.2.0 and later. Existing realms, users and settings are kept, and users sign in with their existing credentials.
 
 ## Migration Steps
 
@@ -63,13 +53,13 @@ cd helmcharts/kitchen
 bash install.sh oauth
 ```
 
-**4. Enterprise installations only:** re-run the enterprise bundles so the management API picks up the Keycloak key:
+**4. Enterprise installations only,** also run:
 
 ```bash
 bash enterprise.sh en-bundles
 ```
 
-No manual steps are needed; the Keycloak jobs are recreated by the upgrade.
+No other manual steps are needed.
 
 ### Verify
 
