@@ -1,0 +1,87 @@
+---
+title: "2.3.1"
+description: "Obsrv 2.3.1 release notes — Keycloak upgrade to 26.8.3 for CVE-2026-127227."
+sidebar:
+  order: 1
+  badge:
+    text: latest
+    variant: tip
+---
+
+**Release Date:** 2026-12-22
+
+**Release Type:** Patch (security)
+
+**Release tag:** [`2.3.1`](https://github.com/Sanketika-Obsrv/obsrv-automation/tree/2.3.1)
+
+**Objective:** Upgrade Keycloak in Obsrv 2.3.x from 26.8.2 to **26.8.3**, the first version with the fix for **CVE-2026-127227**.
+
+## About the vulnerability
+
+CVE-2026-127227 (GHSA-rhfc-r2wr-85hh) is a critical flaw in Keycloak, rated CVSS 9.6. When a user signs in through an external identity provider (for example Google, GitHub, or a SAML/OIDC single sign-on), Keycloak does not record which user completed that login. A user with any valid account at that identity provider can switch the session to another local user and sign in as them, including a realm administrator. No password, MFA or user interaction from the victim is needed, and exploit details are public.
+
+- **Affected:** Keycloak versions before 26.8.3. Obsrv 2.3.0 ships Keycloak 26.8.2.
+- **Fixed in:** Keycloak 26.8.3.
+- **Exposure:** the flaw needs an identity provider configured on the realm. Obsrv does not configure one by default, so a default installation is not exploitable through this flaw. Installations that added an identity provider (for example a corporate SSO) are exposed. Upgrade in every case.
+
+## What's Changed
+
+| Component | Previous image | Updated image |
+|---|---|---|
+| Keycloak | `dhi.io/keycloak:26.8.2-debian13` | `dhi.io/keycloak:26.8.3-debian13` |
+
+Only the image tag changes. The `kc-build` init container and the Keycloak container both use this image, so they stay on the same version. On first start, Keycloak migrates its database from 26.8.2 to 26.8.3. Realms, users, clients and roles are kept, and users sign in with their existing credentials.
+
+## Migration Steps
+
+**1. Back up the Keycloak database.** Keycloak cannot run an older version on a database that a newer version has migrated, so this backup is the only way back.
+
+For the in-cluster PostgreSQL:
+
+```bash
+kubectl -n postgresql exec postgresql-0 -c postgresql -- \
+  sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" pg_dump -U postgres -d keycloak -Fc' > keycloak-backup.dump
+ls -lh keycloak-backup.dump
+```
+
+Check that the file is not empty. For an external or managed PostgreSQL, back up the `keycloak` database with your usual tool.
+
+**2. Check out the `2.3.1` tag** of [obsrv-automation](https://github.com/Sanketika-Obsrv/obsrv-automation/tree/2.3.1) and apply your environment values (domain, cloud settings and so on) as for any upgrade.
+
+**3. Upgrade Keycloak:**
+
+```bash
+cd helmcharts/kitchen
+bash install.sh oauth
+```
+
+**4. Enterprise installations only:** re-run the enterprise bundles so the management API picks up the Keycloak key:
+
+```bash
+bash enterprise.sh en-bundles
+```
+
+No manual steps are needed; the Keycloak jobs are recreated by the upgrade.
+
+### Verify
+
+```bash
+kubectl -n keycloak get pod keycloak-0 -o jsonpath='{.spec.containers[0].image}{"\n"}'
+kubectl -n keycloak logs keycloak-0 -c keycloak | grep -E "started in|Migrating"
+```
+
+Expected: the image is `dhi.io/keycloak:26.8.3-debian13`, the log shows `Keycloak 26.8.3 ... started` and `Migrating older model to 26.8.3`, with no errors. Then sign in to the Obsrv console with an existing user.
+
+### Rollback
+
+Restore `keycloak-backup.dump` into the `keycloak` database and deploy the `oauth` bundle from the previous tag (`2.3.0`).
+
+### Interim mitigation
+
+Until the upgrade is done, disable identity provider brokering on exposed realms where possible, and review Keycloak events for unexpected sign-ins by admin or privileged users since 15 December 2026.
+
+## References
+
+- GitHub advisory: [GHSA-rhfc-r2wr-85hh](https://github.com/advisories/GHSA-rhfc-r2wr-85hh)
+- NVD: [CVE-2026-127227](https://nvd.nist.gov/vuln/detail/CVE-2026-127227)
+- Keycloak fix: [keycloak/keycloak#56300](https://github.com/keycloak/keycloak/pull/56300)
