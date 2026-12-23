@@ -1,0 +1,128 @@
+---
+title: "Obsrv 2.3.0"
+description: "Obsrv 2.3.0 release notes — fixes across datasets, PII suggestions, connectors and data replay, and the Keycloak 26.8.3 security update for CVE-2026-127227."
+sidebar:
+  order: 0
+  label: "2.3.0"
+  badge:
+    text: latest
+    variant: tip
+---
+
+**Release Date:** 2026-12-01 (Keycloak security update added on 2026-12-23)
+
+**Release Type:** Minor
+
+**Release tags:**
+
+| Repository | Tag |
+|---|---|
+| obsrv-automation | [`2.3.0`](https://github.com/Sanketika-Obsrv/obsrv-automation/tree/2.3.0) |
+| enterprise-automation | `2.3.0` |
+| obsrv-scripts-infy | `2.3.0` |
+
+**Focus:** Reliability fixes across dataset management, PII suggestions, connectors and data replay, a few console improvements, and security updates including the Keycloak fix for **CVE-2026-127227**.
+
+## What's New
+
+- **API health badge shows what is failing:** clicking the API health badge on the dashboard shows which entity is failing.
+- **Sample data in the transformation preview:** the preview generates sample records from the dataset schema, so transformations can be tried before data arrives.
+- **PII suggestions for joined fields:** PII suggestions also cover fields added from master datasets (denormalization).
+
+## Fixes
+
+**Datasets and schema**
+
+- Publishing a dataset no longer creates a second primary Druid datasource, which made the dataset appear twice in the list.
+- The dataset list shows the correct datasource and the Size column shows dataset sizes again.
+- Schema generation handles null values in sample data: nullable fields keep their type, format and nested shape.
+- Saving a dataset shows an error when the save fails, instead of failing silently.
+
+**PII suggestions**
+
+- Prefixed fields such as `customer_email` or `customer_phone_number` are detected.
+- Fewer false results on name and address fields, and the confidence score is reported correctly.
+
+**Connectors**
+
+- The connector configuration page no longer opens blank for a new dataset.
+- Connector credentials are masked in the View Dataset section.
+- Connector names with dots or underscores deploy correctly.
+- Connector files are copied to Spark reliably, with a size check.
+- Errors from connector commands are reported as errors instead of being shown as successful.
+
+**Data replay**
+
+- Healthy replay tasks are no longer marked as failed.
+- Cancelling a replay works, and the status, report and cancel actions no longer fail.
+
+**Health and querying**
+
+- Transformation and denormalization failures are reported under the right health status.
+- Failed SQL queries return the real error status instead of a generic one.
+
+**Master data and console**
+
+- The master data indexer job submits reliably to Spark.
+- The JSONata playground editor loads, and the console works over plain HTTP.
+
+## Security
+
+**Keycloak 26.8.3 (CVE-2026-127227).** CVE-2026-127227 (GHSA-rhfc-r2wr-85hh) is a critical flaw in Keycloak, rated CVSS 9.6. When a user signs in through an external identity provider (for example Google, GitHub, or a SAML/OIDC single sign-on), a user with any valid account at that provider can sign in as another local user, including a realm administrator. Obsrv does not configure an identity provider by default, so a default installation is not exploitable through this flaw; installations that added one are exposed.
+
+| Component | Previous image | Updated image |
+|---|---|---|
+| Keycloak | `dhi.io/keycloak:26.8.2-debian13` | `dhi.io/keycloak:26.8.3-debian13` |
+
+Existing realms, users and settings are kept, and users sign in with their existing credentials.
+
+**Java runtime (CVE-2026-114938, "Java4Shell").** The Java runtime patches released in [2.2.1](/release-notes/220/221/) are included.
+
+## Upgrade Steps
+
+**1. Back up the Keycloak database.** Keycloak cannot run an older version on a database that a newer version has migrated, so this backup is the only way back.
+
+For the in-cluster PostgreSQL:
+
+```bash
+kubectl -n postgresql exec postgresql-0 -c postgresql -- \
+  sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" pg_dump -U postgres -d keycloak -Fc' > keycloak-backup.dump
+ls -lh keycloak-backup.dump
+```
+
+Check that the file is not empty. For an external or managed PostgreSQL, back up the `keycloak` database with your usual tool.
+
+**2. Check out the `2.3.0` tag** of [obsrv-automation](https://github.com/Sanketika-Obsrv/obsrv-automation/tree/2.3.0) and apply your environment values (domain, cloud settings and so on) as for any upgrade.
+
+**3. Upgrade:**
+
+```bash
+cd helmcharts/kitchen
+bash install.sh all
+```
+
+**4. Enterprise installations only:** use the **2.3.0** tag of **enterprise-automation** (or **obsrv-scripts-infy**), then run:
+
+```bash
+bash enterprise.sh en-migrations
+bash enterprise.sh en-bundles
+```
+
+### Verify Keycloak
+
+```bash
+kubectl -n keycloak get pod keycloak-0 -o jsonpath='{.spec.containers[0].image}{"\n"}'
+kubectl -n keycloak logs keycloak-0 -c keycloak | grep -E "started in|Migrating"
+```
+
+Expected: the image is `dhi.io/keycloak:26.8.3-debian13`, the log shows `Keycloak 26.8.3 ... started` and `Migrating older model to 26.8.3`, with no errors. Then sign in to the Obsrv console with an existing user.
+
+### If the upgrade fails
+
+Only if Keycloak does not start after the upgrade: restore `keycloak-backup.dump` into the `keycloak` database and deploy the `oauth` bundle from your previous release tag.
+
+## References
+
+- GitHub advisory: [GHSA-rhfc-r2wr-85hh](https://github.com/advisories/GHSA-rhfc-r2wr-85hh)
+- NVD: [CVE-2026-127227](https://nvd.nist.gov/vuln/detail/CVE-2026-127227)
+- Keycloak project fix: [Keycloak pull request #56300](https://github.com/keycloak/keycloak/pull/56300)
