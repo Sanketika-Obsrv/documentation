@@ -76,12 +76,8 @@ Expected: the image is `dhi.io/keycloak:26.8.3-debian13`, the log shows `Keycloa
 
 Only if Keycloak does not start after the upgrade: restore `keycloak-backup.dump` into the `keycloak` database and deploy the `oauth` bundle from the previous tag (`2.3.0`).
 
-### Interim mitigation
-
-Until the upgrade is done, disable identity provider brokering on exposed realms where possible, and review Keycloak events for unexpected sign-ins by admin or privileged users since 15 December 2026.
-
 ## References
 
 - GitHub advisory: [GHSA-rhfc-r2wr-85hh](https://github.com/advisories/GHSA-rhfc-r2wr-85hh)
 - NVD: [CVE-2026-127227](https://nvd.nist.gov/vuln/detail/CVE-2026-127227)
-- Keycloak fix: [keycloak/keycloak#56300](https://github.com/keycloak/keycloak/pull/56300)
+- Keycloak project fix: [Keycloak pull request #56300](https://github.com/keycloak/keycloak/pull/56300)
