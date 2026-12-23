@@ -327,7 +327,7 @@ export default defineConfig({
           items: [
             { label: 'Overview', slug: 'release-notes' },
             // The badge belongs on the specific release, not the 2.3.x line —
-            // otherwise both the group and 2.3.1 claim to be latest.
+            // otherwise both the group and the 2.3.0 page claim to be latest.
             { label: '2.3.0', collapsed: false, items: [{ autogenerate: { directory: 'release-notes/2.3.0' } }] },
             { label: '2.2.0', collapsed: true, items: [{ autogenerate: { directory: 'release-notes/2.2.0' } }] },
             { label: '2.1.0', collapsed: true, items: [{ autogenerate: { directory: 'release-notes/2.1.0' } }] },
