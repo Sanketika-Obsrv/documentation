@@ -72,9 +72,9 @@ kubectl -n keycloak logs keycloak-0 -c keycloak | grep -E "started in|Migrating"
 
 Expected: the image is `dhi.io/keycloak:26.8.3-debian13`, the log shows `Keycloak 26.8.3 ... started` and `Migrating older model to 26.8.3`, with no errors. Then sign in to the Obsrv console with an existing user.
 
-### Rollback
+### If the upgrade fails
 
-Restore `keycloak-backup.dump` into the `keycloak` database and deploy the `oauth` bundle from the previous tag (`2.3.0`).
+Only if Keycloak does not start after the upgrade: restore `keycloak-backup.dump` into the `keycloak` database and deploy the `oauth` bundle from the previous tag (`2.3.0`).
 
 ### Interim mitigation
 
